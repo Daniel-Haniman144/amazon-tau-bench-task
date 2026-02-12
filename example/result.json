@@ -1,0 +1,12 @@
+[
+  {
+    "task_id": 0,
+    "reward": 0.0,
+    "info": {
+      "error": "400 Client Error: Bad Request for url: https://api.fireworks.ai/inference/v1/chat/completions",
+      "traceback": "Traceback (most recent call last):\n  File \"/app/tau_bench/api/task_executor.py\", line 148, in execute_single_task\n    res: SolveResult = agent.solve(env=env, task_index=0)\n                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/app/tau_bench/agents/fireworks_tool_calling_agent.py\", line 118, in solve\n    response.raise_for_status()\n  File \"/usr/local/lib/python3.11/site-packages/requests/models.py\", line 1026, in raise_for_status\n    raise HTTPError(http_error_msg, response=self)\nrequests.exceptions.HTTPError: 400 Client Error: Bad Request for url: https://api.fireworks.ai/inference/v1/chat/completions\n"
+    },
+    "traj": [],
+    "trial": 0
+  }
+]

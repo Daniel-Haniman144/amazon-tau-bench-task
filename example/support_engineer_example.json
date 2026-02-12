@@ -1,0 +1,164 @@
+{
+  "env": "support_engineer",
+  "model_provider": "fireworks",
+  "model": "qwen3-coder-480b-a35b-instruct",
+  "num_trials": 3,
+  "temperature": 1,
+  "interface_num": 1,
+  "task": {
+    "user_id": "1",
+    "instruction": "You are Michelle Chang (user_id: 1, email: michelle.chang143@yahoo.com), a support engineer. First, verify your identity and role as a support engineer using your user_id. Then, search for open tickets with the query 'timestamp' and limit results to 5. Next, retrieve all comments for ticket ID '1'. Finally, check the entity status of customer with ID '4' to verify their subscription entitlement.",
+    "actions": [
+      {
+        "name": "get_entity_status",
+        "arguments": {
+          "entity_type": "user",
+          "entity_id": "1"
+        },
+        "output": {
+          "success": true,
+          "entity_type": "user",
+          "id": "1",
+          "role": "support_engineer",
+          "status": "active",
+          "username": "michelle.chang83"
+        }
+      },
+      {
+        "name": "search_tickets",
+        "arguments": {
+          "query": "timestamp",
+          "limit": 5,
+          "sort_by": "created_at",
+          "sort_order": "desc"
+        },
+        "output": {
+          "success": true,
+          "tickets": [
+            {
+              "ticket_id": "1",
+              "ticket_number": "TKT-000001",
+              "customer_id": "12",
+              "assigned_to": "32",
+              "title": "Location timestamps showing 5 minutes in the future",
+              "description": "Hey team,\n\nI've been monitoring our shipment tracking dashboard and noticed something odd with the location updates. When I check the tracking history for shipments, the timestamps are consistently showing 5 minutes ahead of the actual current time. \n\nI was trying to verify the real-time location of shipment #SHP-2847391 for a customer inquiry, and the latest location update shows a timestamp of 20:24:12 when my system clock clearly shows 20:19:12. This is happening across multiple shipments, not just this one.\n\nThe issue is in the Logistics Shipping Service, specifically the tracking module's update_location functionality. I attempted to refresh the tracking data multiple times thinking it might be a cache issue, but the problem persists. The location coordinates themselves seem accurate - it's just the timestamp that's wrong.\n\nWhen I click on \"Update Location\" in the tracking interface at https://logistics.company.internal/tracking/update, the system accepts the update but stores it with this future timestamp. I'm seeing error patterns in the logs around the datetime calculation.\n\nThis is affecting our SLA compliance reporting because shipments appear to be updated \"before\" they actually happen, which is messing up our delivery time calculations. The issue is occurring in our Production environment for Project ID: LOG-PROD-847.\n\nAdditional context:\n- Browser: Chrome 120 on Windows 11\n- Timestamp: 2026-02-05 20:19:12 UTC\n- Account: company-logistics-prod\n- This started happening after yesterday's deployment\n- Already tried clearing browser cache and using different browsers\n- Impact: Affecting real-time tracking accuracy for approximately 150+ active shipments\n- The coordinates update correctly, only timestamp is wrong\n\nThis is pretty urgent as we have customers calling about delivery ETAs and we can't give them accurate information. Our entire logistics team is affected.",
+              "priority": null,
+              "status": "open",
+              "escalation_reason": null,
+              "ingestion_channel": "Email",
+              "incident_timestamp": null,
+              "created_at": "2026-01-27 02:51:03",
+              "updated_at": "2026-01-31 17:54:36",
+              "resolved_at": null,
+              "closed_at": null
+            },
+            {
+              "ticket_id": "2",
+              "ticket_number": "TKT-000002",
+              "customer_id": "16",
+              "assigned_to": "49",
+              "title": "Location timestamps showing 5 minutes in the future",
+              "description": "Hey team,\n\nI've been monitoring our shipment tracking dashboard and noticed something odd with the location updates. When I check the tracking history for shipments, the timestamps are consistently showing 5 minutes ahead of the actual current time. \n\nI was trying to verify the real-time location of shipment #SHP-2847391 for a customer inquiry, and the latest location update shows a timestamp of 20:24:12 when my system clock clearly shows 20:19:12. This is happening across multiple shipments, not just this one.\n\nThe issue is in the Logistics Shipping Service, specifically the tracking module's update_location functionality. I attempted to refresh the tracking data multiple times thinking it might be a cache issue, but the problem persists. The location coordinates themselves seem accurate - it's just the timestamp that's wrong.\n\nWhen I click on \"Update Location\" in the tracking interface at https://logistics.company.internal/tracking/update, the system accepts the update but stores it with this future timestamp. I'm seeing error patterns in the logs around the datetime calculation.\n\nThis is affecting our SLA compliance reporting because shipments appear to be updated \"before\" they actually happen, which is messing up our delivery time calculations. The issue is occurring in our Production environment for Project ID: LOG-PROD-847.\n\nAdditional context:\n- Browser: Chrome 120 on Windows 11\n- Timestamp: 2026-02-05 20:19:12 UTC\n- Account: company-logistics-prod\n- This started happening after yesterday's deployment\n- Already tried clearing browser cache and using different browsers\n- Impact: Affecting real-time tracking accuracy for approximately 150+ active shipments\n- The coordinates update correctly, only timestamp is wrong\n\nThis is pretty urgent as we have customers calling about delivery ETAs and we can't give them accurate information. Our entire logistics team is affected.",
+              "priority": null,
+              "status": "closed",
+              "escalation_reason": null,
+              "ingestion_channel": "Slack",
+              "incident_timestamp": null,
+              "created_at": "2026-02-02 17:59:12",
+              "updated_at": "2026-02-02 19:39:58",
+              "resolved_at": "2026-02-02 19:57:54",
+              "closed_at": "2026-02-02 20:02:54"
+            }
+          ],
+          "total_results": 2,
+          "returned_count": 2
+        }
+      },
+      {
+        "name": "get_comments",
+        "arguments": {
+          "ticket_id": "1",
+          "public_only": false
+        },
+        "output": {
+          "success": true,
+          "ticket_id": "1",
+          "comments": [
+            {
+              "comment_id": "1",
+              "ticket_id": "1",
+              "sender_id": "6",
+              "message": "Internal: suspect data normalization/timezone handling for TKT-000001 — Location timestamps showing 5 minutes in the future.\nAction: verify all timestamps are UTC end-to-end and that the UI isn't applying an extra offset.",
+              "is_public": false,
+              "created_at": "2026-01-27 12:08:50",
+              "updated_at": "2026-01-29 08:01:57"
+            },
+            {
+              "comment_id": "2",
+              "ticket_id": "1",
+              "sender_id": "11",
+              "message": "For TKT-000001 — Location timestamps showing 5 minutes in the future, as a temporary workaround, please retry after clearing cached data / refreshing the page.\n\nWe'll follow up with a permanent fix once validation completes. (open)",
+              "is_public": true,
+              "created_at": "2026-01-29 19:29:21",
+              "updated_at": "2026-01-29 21:54:46"
+            }
+          ],
+          "comment_count": 2
+        }
+      },
+      {
+        "name": "get_entity_status",
+        "arguments": {
+          "entity_type": "customer",
+          "entity_id": "4"
+        },
+        "output": {
+          "success": true,
+          "entity_type": "customer",
+          "id": "4",
+          "name": "Pace PLC",
+          "sla_type": "Standard",
+          "subscription_tier": "None",
+          "subscription_status": "Inactive",
+          "entitled_to_support": false
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "instruction",
+        "to": "get_entity_status",
+        "connection": {
+          "input": "entity_type, entity_id",
+          "output": "entity_type=user, entity_id=1"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "search_tickets",
+        "connection": {
+          "input": "query, limit",
+          "output": "query=timestamp, limit=5"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "get_comments",
+        "connection": {
+          "input": "ticket_id",
+          "output": "ticket_id=1"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "get_entity_status",
+        "connection": {
+          "input": "entity_type, entity_id",
+          "output": "entity_type=customer, entity_id=4"
+        }
+      }
+    ],
+    "outputs": ["1", "2", "2", "false"],
+    "num_edges": 4
+  }
+}

@@ -1,0 +1,147 @@
+name: Check Duplicate Tool Names
+
+on:
+  pull_request:
+    paths:
+      - "envs/**/tools/**/*.py"
+
+jobs:
+  check-duplicates:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Get changed Python files in tools directories
+        id: changed-files
+        run: |
+          # Get changed files in the PR
+          git fetch origin ${{ github.base_ref }}
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD | grep -E 'envs/.*/tools/.*\.py$' | grep -v '__init__.py' || true)
+
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No tool files changed"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changed files:"
+            echo "$CHANGED_FILES"
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "$CHANGED_FILES" > changed_files.txt
+          fi
+
+      - name: Check for duplicate tool names
+        if: steps.changed-files.outputs.has_changes == 'true'
+        run: |
+          python3 << 'EOF'
+          import os
+          import sys
+          import re
+          from pathlib import Path
+          from collections import defaultdict
+
+          def extract_tool_name_from_get_info(file_path):
+              """Extract the tool name from get_info method in the file."""
+              try:
+                  with open(file_path, 'r') as f:
+                      content = f.read()
+                  
+                  # Look for "name": "tool_name" in get_info method
+                  match = re.search(r'"name"\s*:\s*"([^"]+)"', content)
+                  if match:
+                      return match.group(1)
+                  return None
+              except Exception as e:
+                  print(f"Error reading {file_path}: {e}")
+                  return None
+
+          def get_environment_from_path(file_path):
+              """Extract environment name from file path."""
+              parts = Path(file_path).parts
+              if 'envs' in parts:
+                  env_idx = parts.index('envs')
+                  if len(parts) > env_idx + 1:
+                      return parts[env_idx + 1]
+              return None
+
+          def check_duplicates():
+              """Check for duplicate tool names within environments."""
+              errors = []
+              
+              # Read changed files
+              if not os.path.exists('changed_files.txt'):
+                  print("No changed files to check")
+                  return True
+              
+              with open('changed_files.txt', 'r') as f:
+                  changed_files = [line.strip() for line in f if line.strip()]
+              
+              # Group changed files by environment
+              env_files = defaultdict(list)
+              for file_path in changed_files:
+                  env = get_environment_from_path(file_path)
+                  if env:
+                      env_files[env].append(file_path)
+              
+              # For each environment with changes, check all tools in that environment
+              for env, files in env_files.items():
+                  print(f"\nChecking environment: {env}")
+                  
+                  # Get all tool files in this environment
+                  env_dir = Path('envs') / env / 'tools'
+                  if not env_dir.exists():
+                      print(f"  Tools directory not found: {env_dir}")
+                      continue
+                  
+                  all_tool_files = []
+                  for interface_dir in env_dir.iterdir():
+                      if interface_dir.is_dir():
+                          for tool_file in interface_dir.glob('*.py'):
+                              if tool_file.name != '__init__.py':
+                                  all_tool_files.append(tool_file)
+                  
+                  # Extract tool names from all files
+                  tool_names = defaultdict(list)
+                  for tool_file in all_tool_files:
+                      tool_name = extract_tool_name_from_get_info(str(tool_file))
+                      if tool_name:
+                          relative_path = str(tool_file.relative_to('envs'))
+                          tool_names[tool_name].append(relative_path)
+                          print(f"  Found tool '{tool_name}' in {relative_path}")
+                  
+                  # Check for duplicates
+                  for tool_name, locations in tool_names.items():
+                      if len(locations) > 1:
+                          # Check if any of the changed files are involved
+                          changed_relative = [str(Path(f).relative_to('envs')) for f in files]
+                          if any(loc in changed_relative for loc in locations):
+                              error_msg = f"❌ Duplicate tool name '{tool_name}' found in environment '{env}':\n"
+                              for loc in locations:
+                                  error_msg += f"    - envs/{loc}\n"
+                              errors.append(error_msg)
+              
+              if errors:
+                  print("\n" + "="*80)
+                  print("DUPLICATE TOOL NAMES DETECTED")
+                  print("="*80)
+                  for error in errors:
+                      print(error)
+                  print("="*80)
+                  print("\n⚠️  Each tool name must be unique within an environment.")
+                  print("   Please rename the tool to avoid conflicts.\n")
+                  return False
+              
+              print("\n✅ No duplicate tool names found!")
+              return True
+
+          if __name__ == "__main__":
+              success = check_duplicates()
+              sys.exit(0 if success else 1)
+          EOF

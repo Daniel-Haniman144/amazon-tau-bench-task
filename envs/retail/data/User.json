@@ -1,0 +1,112 @@
+{
+  "1": {
+    "user_id": "U001",
+    "first_name": "Patrick",
+    "last_name": "Ware",
+    "email": "patrick.ware40@gmail.com",
+    "address": "10676 Fisher Ways",
+    "city": "Davidmouth",
+    "state": "New Hampshire",
+    "zip_code": "45996",
+    "country": "Mauritius"
+  },
+  "2": {
+    "user_id": "U002",
+    "first_name": "Christopher",
+    "last_name": "Scott",
+    "email": "christopher.scott16@gmail.com",
+    "address": "02531 Jonathan Way Suite 511",
+    "city": "Lake Kaylaview",
+    "state": "Minnesota",
+    "zip_code": "37177",
+    "country": "Anguilla"
+  },
+  "3": {
+    "user_id": "U003",
+    "first_name": "Ashley",
+    "last_name": "Delacruz",
+    "email": "ashley.delacruz40@gmail.com",
+    "address": "586 Price Terrace",
+    "city": "Chambersville",
+    "state": "Maine",
+    "zip_code": "90697",
+    "country": "France"
+  },
+  "4": {
+    "user_id": "U004",
+    "first_name": "Heather",
+    "last_name": "Davis",
+    "email": "heather.davis77@gmail.com",
+    "address": "35639 Scott Orchard Apt. 567",
+    "city": "South Alicia",
+    "state": "Virginia",
+    "zip_code": "54753",
+    "country": "Congo"
+  },
+  "5": {
+    "user_id": "U005",
+    "first_name": "Dillon",
+    "last_name": "Parks",
+    "email": "dillon.parks39@gmail.com",
+    "address": "18349 Robinson Pines Apt. 255",
+    "city": "East Nathanland",
+    "state": "Oregon",
+    "zip_code": "96132",
+    "country": "Singapore"
+  },
+  "6": {
+    "user_id": "U006",
+    "first_name": "Troy",
+    "last_name": "Burke",
+    "email": "troy.burke45@gmail.com",
+    "address": "3948 Moran Dam",
+    "city": "Diazchester",
+    "state": "Alaska",
+    "zip_code": "40163",
+    "country": "New Zealand"
+  },
+  "7": {
+    "user_id": "U007",
+    "first_name": "Linda",
+    "last_name": "Koch",
+    "email": "linda.koch39@gmail.com",
+    "address": "05613 Chen Trail",
+    "city": "Pricebury",
+    "state": "Louisiana",
+    "zip_code": "91714",
+    "country": "Lesotho"
+  },
+  "8": {
+    "user_id": "U008",
+    "first_name": "Margaret",
+    "last_name": "Garcia",
+    "email": "margaret.garcia91@gmail.com",
+    "address": "406 Tristan Overpass",
+    "city": "New Clinton",
+    "state": "Iowa",
+    "zip_code": "12759",
+    "country": "Zimbabwe"
+  },
+  "9": {
+    "user_id": "U009",
+    "first_name": "Jonathan",
+    "last_name": "Burns",
+    "email": "jonathan.burns66@gmail.com",
+    "address": "37882 Green Ridge Apt. 995",
+    "city": "Estesfort",
+    "state": "Rhode Island",
+    "zip_code": "86783",
+    "country": "Chile"
+  },
+  "10": {
+    "user_id": "U010",
+    "first_name": "Zachary",
+    "last_name": "Adams",
+    "email": "zachary.adams31@gmail.com",
+    "address": "4305 Cook Heights Apt. 294",
+    "city": "Lake Peggyburgh",
+    "state": "Rhode Island",
+    "zip_code": "03788",
+    "country": "Botswana"
+  }
+}

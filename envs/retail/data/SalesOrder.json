@@ -1,0 +1,82 @@
+{
+  "1": {
+    "sales_order_id": "SO001",
+    "user_id": "U001",
+    "order_date": "2026-02-10",
+    "status": "shipped",
+    "payment_method": "card",
+    "cancel_reason": "None"
+  },
+  "2": {
+    "sales_order_id": "SO002",
+    "user_id": "U002",
+    "order_date": "2026-01-13",
+    "status": "delivered",
+    "payment_method": "netbanking",
+    "cancel_reason": "None"
+  },
+  "3": {
+    "sales_order_id": "SO003",
+    "user_id": "U003",
+    "order_date": "2026-01-29",
+    "status": "cancelled",
+    "payment_method": "upi",
+    "cancel_reason": "Payment failed"
+  },
+  "4": {
+    "sales_order_id": "SO004",
+    "user_id": "U004",
+    "order_date": "2026-02-09",
+    "status": "delivered",
+    "payment_method": "upi",
+    "cancel_reason": "None"
+  },
+  "5": {
+    "sales_order_id": "SO005",
+    "user_id": "U005",
+    "order_date": "2026-01-22",
+    "status": "new",
+    "payment_method": "netbanking",
+    "cancel_reason": "None"
+  },
+  "6": {
+    "sales_order_id": "SO006",
+    "user_id": "U006",
+    "order_date": "2026-02-06",
+    "status": "shipped",
+    "payment_method": "netbanking",
+    "cancel_reason": "None"
+  },
+  "7": {
+    "sales_order_id": "SO007",
+    "user_id": "U007",
+    "order_date": "2026-01-27",
+    "status": "new",
+    "payment_method": "upi",
+    "cancel_reason": "None"
+  },
+  "8": {
+    "sales_order_id": "SO008",
+    "user_id": "U008",
+    "order_date": "2026-01-21",
+    "status": "processing",
+    "payment_method": "netbanking",
+    "cancel_reason": "None"
+  },
+  "9": {
+    "sales_order_id": "SO009",
+    "user_id": "U009",
+    "order_date": "2026-02-02",
+    "status": "processing",
+    "payment_method": "cod",
+    "cancel_reason": "None"
+  },
+  "10": {
+    "sales_order_id": "SO010",
+    "user_id": "U010",
+    "order_date": "2026-02-08",
+    "status": "processing",
+    "payment_method": "cod",
+    "cancel_reason": "None"
+  }
+}

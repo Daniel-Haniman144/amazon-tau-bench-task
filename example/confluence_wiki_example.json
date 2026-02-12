@@ -1,0 +1,153 @@
+{
+  "env": "confluence_wiki",
+  "model_provider": "fireworks",
+  "model": "qwen3-coder-480b-a35b-instruct",
+  "num_trials": 3,
+  "temperature": 1,
+  "interface_num": 1,
+  "task": {
+    "user_id": "1",
+    "instruction": "You are Joy Gardner (email: john21@example.net), a team member working on documentation. First, verify your identity by retrieving your user details using your email. Then retrieve the 'Space: Adkins, Thompson and Carroll' space using its space_id. Create a new page titled 'Q4 Business Review' with content in that space. Finally, retrieve the newly created page to verify it was created successfully.",
+    "actions": [
+      {
+        "name": "get_user",
+        "arguments": {
+          "identifier": "john21@example.net",
+          "identifier_type": "email"
+        },
+        "output": {
+          "success": true,
+          "user_data": {
+            "user_id": "1",
+            "email": "john21@example.net",
+            "display_name": "Joy Gardner",
+            "status": "active",
+            "created_at": "2025-02-22T07:10:01.340521",
+            "updated_at": "2025-02-28T21:16:11.431893"
+          }
+        }
+      },
+      {
+        "name": "get_space",
+        "arguments": {
+          "space_id": "1"
+        },
+        "output": {
+          "success": true,
+          "spaces": [
+            {
+              "space_id": "1",
+              "space_key": "SPACE001",
+              "name": "Space: Adkins, Thompson and Carroll",
+              "description": "Shared planning hub for Adkins, Thompson and Carroll portfolio. Houses quarterly business reviews, launch playbooks, and decision logs for the tri-regional go-to-market crew.",
+              "type": "global",
+              "status": "current",
+              "created_by": "2",
+              "created_at": "2024-09-15T08:06:23.914079",
+              "updated_at": "2025-10-18T10:37:51.518866"
+            }
+          ]
+        }
+      },
+      {
+        "name": "create_page",
+        "arguments": {
+          "space_id": "1",
+          "title": "Q4 Business Review",
+          "body_storage": "<p>Q4 Business Review for Adkins, Thompson and Carroll portfolio</p><p>This page contains quarterly business review materials including KPIs, market analysis, and strategic recommendations.</p>",
+          "created_by": "1"
+        },
+        "output": {
+          "success": true,
+          "page": {
+            "page_id": "101",
+            "title": "Q4 Business Review",
+            "space_id": "1",
+            "parent_page_id": null,
+            "body_storage": "<p>Q4 Business Review for Adkins, Thompson and Carroll portfolio</p><p>This page contains quarterly business review materials including KPIs, market analysis, and strategic recommendations.</p>",
+            "status": "current",
+            "created_by": "1",
+            "created_at": "2025-11-12T12:00:00",
+            "updated_by": "1",
+            "updated_at": "2025-11-12T12:00:00"
+          }
+        }
+      },
+      {
+        "name": "get_page",
+        "arguments": {
+          "page_id": "101"
+        },
+        "output": {
+          "success": true,
+          "pages": [
+            {
+              "page_id": "101",
+              "title": "Q4 Business Review",
+              "space_id": "1",
+              "parent_page_id": null,
+              "body_storage": "<p>Q4 Business Review for Adkins, Thompson and Carroll portfolio</p><p>This page contains quarterly business review materials including KPIs, market analysis, and strategic recommendations.</p>",
+              "status": "current",
+              "created_by": "1",
+              "created_at": "2025-11-12T12:00:00",
+              "updated_by": "1",
+              "updated_at": "2025-11-12T12:00:00"
+            }
+          ]
+        }
+      }
+    ],
+    "edges": [
+      {
+        "from": "instruction",
+        "to": "get_user",
+        "connection": {
+          "input": "identifier",
+          "output": "email"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "get_space",
+        "connection": {
+          "input": "space_id",
+          "output": "space_id"
+        }
+      },
+      {
+        "from": "get_user",
+        "to": "create_page",
+        "connection": {
+          "input": "created_by",
+          "output": "user_id"
+        }
+      },
+      {
+        "from": "get_space",
+        "to": "create_page",
+        "connection": {
+          "input": "space_id",
+          "output": "space_id"
+        }
+      },
+      {
+        "from": "instruction",
+        "to": "create_page",
+        "connection": {
+          "input": "title, body_storage",
+          "output": "title, body_storage"
+        }
+      },
+      {
+        "from": "create_page",
+        "to": "get_page",
+        "connection": {
+          "input": "page_id",
+          "output": "page_id"
+        }
+      }
+    ],
+    "outputs": ["1", "1", "101", "101"],
+    "num_edges": 6
+  }
+}

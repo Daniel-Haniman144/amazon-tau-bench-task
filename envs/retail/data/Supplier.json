@@ -1,0 +1,102 @@
+{
+  "1": {
+    "supplier_id": "S001",
+    "name": "Bowman, Pena and Buchanan",
+    "contact_email": "bowmanpenaandbuchanan@gmail.com",
+    "address": "9680 Lucero Overpass Apt. 374",
+    "city": "South Markstad",
+    "state": "Iowa",
+    "zip_code": "42592",
+    "country": "Mongolia"
+  },
+  "2": {
+    "supplier_id": "S002",
+    "name": "White-Lynn",
+    "contact_email": "whitelynn@gmail.com",
+    "address": "13474 Ayers Courts",
+    "city": "New Ashleyside",
+    "state": "Illinois",
+    "zip_code": "02435",
+    "country": "Tunisia"
+  },
+  "3": {
+    "supplier_id": "S003",
+    "name": "Sanchez-Ferguson",
+    "contact_email": "sanchezferguson@gmail.com",
+    "address": "6414 Martin Mount Suite 919",
+    "city": "North Amandaport",
+    "state": "Pennsylvania",
+    "zip_code": "94624",
+    "country": "New Caledonia"
+  },
+  "4": {
+    "supplier_id": "S004",
+    "name": "Craig-Ross",
+    "contact_email": "craigross@gmail.com",
+    "address": "9345 Ashley Station",
+    "city": "Caldwellstad",
+    "state": "California",
+    "zip_code": "36858",
+    "country": "Palestinian Territory"
+  },
+  "5": {
+    "supplier_id": "S005",
+    "name": "Howe-Allen",
+    "contact_email": "howeallen@gmail.com",
+    "address": "35071 Carter Center Apt. 767",
+    "city": "West Brian",
+    "state": "Florida",
+    "zip_code": "09710",
+    "country": "United States Virgin Islands"
+  },
+  "6": {
+    "supplier_id": "S006",
+    "name": "Patrick and Sons",
+    "contact_email": "patrickandsons@gmail.com",
+    "address": "2342 Michael Mountain Apt. 051",
+    "city": "New Beth",
+    "state": "Vermont",
+    "zip_code": "52370",
+    "country": "Guinea-Bissau"
+  },
+  "7": {
+    "supplier_id": "S007",
+    "name": "Reilly and Sons",
+    "contact_email": "reillyandsons@gmail.com",
+    "address": "7489 Sarah Unions",
+    "city": "Williamsview",
+    "state": "Arizona",
+    "zip_code": "39064",
+    "country": "Ireland"
+  },
+  "8": {
+    "supplier_id": "S008",
+    "name": "Wilson-Smith",
+    "contact_email": "wilsonsmith@gmail.com",
+    "address": "905 Ruben Summit",
+    "city": "Hollyfort",
+    "state": "New York",
+    "zip_code": "21615",
+    "country": "Botswana"
+  },
+  "9": {
+    "supplier_id": "S009",
+    "name": "King, Hoffman and Guerrero",
+    "contact_email": "kinghoffmanandguerrero@gmail.com",
+    "address": "943 Zuniga Mountains",
+    "city": "Ashleyview",
+    "state": "North Carolina",
+    "zip_code": "54119",
+    "country": "Kyrgyz Republic"
+  },
+  "10": {
+    "supplier_id": "S010",
+    "name": "Black, Tanner and Smith",
+    "contact_email": "blacktannerandsmith@gmail.com",
+    "address": "1731 Steven Turnpike",
+    "city": "Chadview",
+    "state": "Wyoming",
+    "zip_code": "52315",
+    "country": "Korea"
+  }
+}

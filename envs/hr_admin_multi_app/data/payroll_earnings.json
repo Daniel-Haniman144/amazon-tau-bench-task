@@ -1,0 +1,862 @@
+{
+  "1": {
+    "earning_id": "1",
+    "employee_id": "1",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 1671.31,
+    "status": "pending",
+    "created_at": "2025-11-11T15:24:19.413869",
+    "last_updated": "2025-11-14T08:57:35.043122"
+  },
+  "2": {
+    "earning_id": "2",
+    "employee_id": "1",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 9806.65,
+    "status": "require_justification",
+    "created_at": "2025-11-08T13:08:05.332731",
+    "last_updated": "2025-11-14T08:16:07.328486"
+  },
+  "3": {
+    "earning_id": "3",
+    "employee_id": "1",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 1082.25,
+    "status": "pending",
+    "created_at": "2025-11-10T10:47:23.971229",
+    "last_updated": "2025-11-14T10:57:56.276002"
+  },
+  "4": {
+    "earning_id": "4",
+    "employee_id": "1",
+    "cycle_id": "5",
+    "earning_type": "incentive",
+    "amount": 1324.14,
+    "status": "pending",
+    "created_at": "2025-11-02T16:40:51.461362",
+    "last_updated": "2025-11-02T09:09:03.241026"
+  },
+  "5": {
+    "earning_id": "5",
+    "employee_id": "1",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 3023.85,
+    "status": "pending",
+    "created_at": "2025-11-10T12:07:57.972246",
+    "last_updated": "2025-11-14T06:28:22.743470"
+  },
+  "6": {
+    "earning_id": "6",
+    "employee_id": "2",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 1170.17,
+    "status": "approved",
+    "created_at": "2025-11-16T08:07:22.098123",
+    "last_updated": "2025-11-16T10:11:53.176470"
+  },
+  "7": {
+    "earning_id": "7",
+    "employee_id": "2",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2095.34,
+    "status": "rejected",
+    "created_at": "2025-11-06T15:00:33.804098",
+    "last_updated": "2025-11-15T12:58:04.258114"
+  },
+  "8": {
+    "earning_id": "8",
+    "employee_id": "2",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 8532.79,
+    "status": "require_justification",
+    "created_at": "2025-11-03T10:43:43.127916",
+    "last_updated": "2025-11-14T11:37:59.997426"
+  },
+  "9": {
+    "earning_id": "9",
+    "employee_id": "2",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 3964.84,
+    "status": "pending",
+    "created_at": "2025-11-05T06:05:29.871051",
+    "last_updated": "2025-11-14T13:40:17.623068"
+  },
+  "10": {
+    "earning_id": "10",
+    "employee_id": "6",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 459.14,
+    "status": "pending",
+    "created_at": "2025-11-15T16:18:20.836917",
+    "last_updated": "2025-11-16T17:04:35.998139"
+  },
+  "11": {
+    "earning_id": "11",
+    "employee_id": "6",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 997.82,
+    "status": "approved",
+    "created_at": "2025-11-06T18:55:25.093520",
+    "last_updated": "2025-11-15T09:10:24.817357"
+  },
+  "12": {
+    "earning_id": "12",
+    "employee_id": "7",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 8488.48,
+    "status": "require_justification",
+    "created_at": "2025-11-15T12:47:51.966472",
+    "last_updated": "2025-11-16T16:38:08.376485"
+  },
+  "13": {
+    "earning_id": "13",
+    "employee_id": "7",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 452.62,
+    "status": "pending",
+    "created_at": "2025-11-11T09:31:28.928422",
+    "last_updated": "2025-11-14T13:17:36.629502"
+  },
+  "14": {
+    "earning_id": "14",
+    "employee_id": "7",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2094.03,
+    "status": "approved",
+    "created_at": "2025-11-08T15:11:27.661322",
+    "last_updated": "2025-11-14T07:02:32.358345"
+  },
+  "15": {
+    "earning_id": "15",
+    "employee_id": "10",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 1698.92,
+    "status": "pending",
+    "created_at": "2025-11-07T13:27:05.951276",
+    "last_updated": "2025-11-14T10:09:08.717555"
+  },
+  "16": {
+    "earning_id": "16",
+    "employee_id": "10",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 464.56,
+    "status": "approved",
+    "created_at": "2025-11-07T15:03:35.080250",
+    "last_updated": "2025-11-15T14:06:32.445554"
+  },
+  "17": {
+    "earning_id": "17",
+    "employee_id": "13",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 4293.09,
+    "status": "pending",
+    "created_at": "2025-11-12T07:49:32.017058",
+    "last_updated": "2025-11-15T17:42:29.188274"
+  },
+  "18": {
+    "earning_id": "18",
+    "employee_id": "13",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 748.54,
+    "status": "rejected",
+    "created_at": "2025-11-09T17:19:20.615732",
+    "last_updated": "2025-11-14T18:42:28.654112"
+  },
+  "19": {
+    "earning_id": "19",
+    "employee_id": "13",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 1052.62,
+    "status": "pending",
+    "created_at": "2025-11-15T08:13:11.082020",
+    "last_updated": "2025-11-16T16:06:27.560333"
+  },
+  "20": {
+    "earning_id": "20",
+    "employee_id": "13",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 1210.04,
+    "status": "approved",
+    "created_at": "2025-11-09T16:47:38.761173",
+    "last_updated": "2025-11-14T10:39:52.646703"
+  },
+  "21": {
+    "earning_id": "21",
+    "employee_id": "13",
+    "cycle_id": "3",
+    "earning_type": "commission",
+    "amount": 275.08,
+    "status": "pending",
+    "created_at": "2025-09-23T08:08:00.200070",
+    "last_updated": "2025-10-04T06:44:12.900739"
+  },
+  "22": {
+    "earning_id": "22",
+    "employee_id": "15",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 2632.95,
+    "status": "pending",
+    "created_at": "2025-11-09T16:54:50.564744",
+    "last_updated": "2025-11-15T07:19:49.485936"
+  },
+  "23": {
+    "earning_id": "23",
+    "employee_id": "15",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 1406.02,
+    "status": "pending",
+    "created_at": "2025-11-05T08:47:44.466895",
+    "last_updated": "2025-11-14T13:01:55.471351"
+  },
+  "24": {
+    "earning_id": "24",
+    "employee_id": "17",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 170.33,
+    "status": "pending",
+    "created_at": "2025-11-04T16:54:45.452762",
+    "last_updated": "2025-11-14T13:47:37.624783"
+  },
+  "25": {
+    "earning_id": "25",
+    "employee_id": "17",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 4798.04,
+    "status": "pending",
+    "created_at": "2025-11-11T15:46:39.980713",
+    "last_updated": "2025-11-14T09:45:03.553971"
+  },
+  "26": {
+    "earning_id": "26",
+    "employee_id": "17",
+    "cycle_id": "1",
+    "earning_type": "commission",
+    "amount": 738.16,
+    "status": "pending",
+    "created_at": "2025-09-01T15:41:22.470103",
+    "last_updated": "2025-09-05T06:10:18.761485"
+  },
+  "27": {
+    "earning_id": "27",
+    "employee_id": "17",
+    "cycle_id": "5",
+    "earning_type": "incentive",
+    "amount": 3701.23,
+    "status": "rejected",
+    "created_at": "2025-10-23T15:58:43.355627",
+    "last_updated": "2025-10-31T08:56:18.758115"
+  },
+  "28": {
+    "earning_id": "28",
+    "employee_id": "23",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2840.55,
+    "status": "pending",
+    "created_at": "2025-11-04T16:30:08.181708",
+    "last_updated": "2025-11-15T08:38:31.105805"
+  },
+  "29": {
+    "earning_id": "29",
+    "employee_id": "23",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 4225.77,
+    "status": "rejected",
+    "created_at": "2025-11-06T09:35:03.019011",
+    "last_updated": "2025-11-14T10:22:43.166309"
+  },
+  "30": {
+    "earning_id": "30",
+    "employee_id": "23",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 2688.64,
+    "status": "rejected",
+    "created_at": "2025-11-03T18:04:21.451538",
+    "last_updated": "2025-11-15T15:14:07.589280"
+  },
+  "31": {
+    "earning_id": "31",
+    "employee_id": "23",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 7357.64,
+    "status": "require_justification",
+    "created_at": "2025-11-15T11:49:02.807503",
+    "last_updated": "2025-11-16T08:54:44.916136"
+  },
+  "32": {
+    "earning_id": "32",
+    "employee_id": "27",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 3334.67,
+    "status": "rejected",
+    "created_at": "2025-11-04T18:39:39.820150",
+    "last_updated": "2025-11-15T14:02:32.110531"
+  },
+  "33": {
+    "earning_id": "33",
+    "employee_id": "27",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 2388.66,
+    "status": "pending",
+    "created_at": "2025-11-08T08:46:18.742563",
+    "last_updated": "2025-11-14T18:32:31.768136"
+  },
+  "34": {
+    "earning_id": "34",
+    "employee_id": "28",
+    "cycle_id": "4",
+    "earning_type": "commission",
+    "amount": 438.65,
+    "status": "pending",
+    "created_at": "2025-10-18T18:00:15.875365",
+    "last_updated": "2025-10-19T11:18:32.179581"
+  },
+  "35": {
+    "earning_id": "35",
+    "employee_id": "32",
+    "cycle_id": "5",
+    "earning_type": "incentive",
+    "amount": 2564.39,
+    "status": "rejected",
+    "created_at": "2025-10-26T18:14:08.840715",
+    "last_updated": "2025-10-31T12:58:26.941689"
+  },
+  "36": {
+    "earning_id": "36",
+    "employee_id": "33",
+    "cycle_id": "2",
+    "earning_type": "commission",
+    "amount": 2949.45,
+    "status": "pending",
+    "created_at": "2025-09-20T06:45:51.542479",
+    "last_updated": "2025-09-21T07:21:20.421161"
+  },
+  "37": {
+    "earning_id": "37",
+    "employee_id": "36",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 896.68,
+    "status": "rejected",
+    "created_at": "2025-11-13T16:09:57.602466",
+    "last_updated": "2025-11-15T16:45:51.692439"
+  },
+  "38": {
+    "earning_id": "38",
+    "employee_id": "36",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 3651.33,
+    "status": "pending",
+    "created_at": "2025-11-14T14:55:19.756601",
+    "last_updated": "2025-11-15T11:00:52.293371"
+  },
+  "39": {
+    "earning_id": "39",
+    "employee_id": "36",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 1477.69,
+    "status": "approved",
+    "created_at": "2025-11-09T18:12:56.316178",
+    "last_updated": "2025-11-15T06:34:21.408937"
+  },
+  "40": {
+    "earning_id": "40",
+    "employee_id": "36",
+    "cycle_id": "5",
+    "earning_type": "incentive",
+    "amount": 1220.12,
+    "status": "pending",
+    "created_at": "2025-10-28T10:13:05.536526",
+    "last_updated": "2025-10-31T14:21:48.666564"
+  },
+  "41": {
+    "earning_id": "41",
+    "employee_id": "38",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 335.24,
+    "status": "approved",
+    "created_at": "2025-11-14T12:32:07.767543",
+    "last_updated": "2025-11-15T11:16:40.532151"
+  },
+  "42": {
+    "earning_id": "42",
+    "employee_id": "38",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 2076.52,
+    "status": "pending",
+    "created_at": "2025-11-04T13:19:36.772652",
+    "last_updated": "2025-11-15T13:21:15.844510"
+  },
+  "43": {
+    "earning_id": "43",
+    "employee_id": "38",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 1081.26,
+    "status": "pending",
+    "created_at": "2025-11-15T17:36:43.146770",
+    "last_updated": "2025-11-16T14:47:15.110338"
+  },
+  "44": {
+    "earning_id": "44",
+    "employee_id": "39",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 801.4,
+    "status": "pending",
+    "created_at": "2025-11-14T12:53:26.085927",
+    "last_updated": "2025-11-15T06:27:56.136381"
+  },
+  "45": {
+    "earning_id": "45",
+    "employee_id": "39",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2990.23,
+    "status": "approved",
+    "created_at": "2025-11-13T14:25:37.586120",
+    "last_updated": "2025-11-14T10:37:31.667377"
+  },
+  "46": {
+    "earning_id": "46",
+    "employee_id": "40",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 7250.24,
+    "status": "require_justification",
+    "created_at": "2025-11-16T08:09:32.133299",
+    "last_updated": "2025-11-16T17:29:08.738747"
+  },
+  "47": {
+    "earning_id": "47",
+    "employee_id": "40",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 2087.8,
+    "status": "pending",
+    "created_at": "2025-11-10T13:02:47.164458",
+    "last_updated": "2025-11-14T07:38:54.428468"
+  },
+  "48": {
+    "earning_id": "48",
+    "employee_id": "40",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 8120.83,
+    "status": "require_justification",
+    "created_at": "2025-11-03T14:09:07.389511",
+    "last_updated": "2025-11-14T11:19:18.509529"
+  },
+  "49": {
+    "earning_id": "49",
+    "employee_id": "40",
+    "cycle_id": "3",
+    "earning_type": "bonus",
+    "amount": 1608.08,
+    "status": "pending",
+    "created_at": "2025-09-26T09:11:52.775590",
+    "last_updated": "2025-10-03T06:07:35.365584"
+  },
+  "50": {
+    "earning_id": "50",
+    "employee_id": "40",
+    "cycle_id": "5",
+    "earning_type": "commission",
+    "amount": 1895.99,
+    "status": "approved",
+    "created_at": "2025-10-24T15:28:57.354233",
+    "last_updated": "2025-10-31T13:53:46.874180"
+  },
+  "51": {
+    "earning_id": "51",
+    "employee_id": "41",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 1284.26,
+    "status": "rejected",
+    "created_at": "2025-11-15T13:42:28.156219",
+    "last_updated": "2025-11-16T07:51:39.696781"
+  },
+  "52": {
+    "earning_id": "52",
+    "employee_id": "41",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 3682.44,
+    "status": "pending",
+    "created_at": "2025-11-08T14:02:42.933277",
+    "last_updated": "2025-11-14T17:17:41.092830"
+  },
+  "53": {
+    "earning_id": "53",
+    "employee_id": "41",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 9615.64,
+    "status": "require_justification",
+    "created_at": "2025-11-15T18:45:19.588297",
+    "last_updated": "2025-11-16T16:35:05.201774"
+  },
+  "54": {
+    "earning_id": "54",
+    "employee_id": "44",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 437.01,
+    "status": "pending",
+    "created_at": "2025-11-11T08:01:17.824974",
+    "last_updated": "2025-11-15T09:53:45.879668"
+  },
+  "55": {
+    "earning_id": "55",
+    "employee_id": "44",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 8736.84,
+    "status": "require_justification",
+    "created_at": "2025-11-08T12:37:02.515346",
+    "last_updated": "2025-11-15T11:27:11.435092"
+  },
+  "56": {
+    "earning_id": "56",
+    "employee_id": "44",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 1650.0,
+    "status": "pending",
+    "created_at": "2025-11-08T12:16:05.120213",
+    "last_updated": "2025-11-15T14:10:18.151030"
+  },
+  "57": {
+    "earning_id": "57",
+    "employee_id": "44",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 840.89,
+    "status": "pending",
+    "created_at": "2025-11-07T12:43:10.061775",
+    "last_updated": "2025-11-14T08:01:45.061343"
+  },
+  "58": {
+    "earning_id": "58",
+    "employee_id": "45",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2858.2,
+    "status": "pending",
+    "created_at": "2025-11-16T07:03:12.251262",
+    "last_updated": "2025-11-16T13:32:48.528924"
+  },
+  "59": {
+    "earning_id": "59",
+    "employee_id": "45",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 3422.44,
+    "status": "rejected",
+    "created_at": "2025-11-08T13:35:26.068637",
+    "last_updated": "2025-11-14T06:26:40.245094"
+  },
+  "60": {
+    "earning_id": "60",
+    "employee_id": "45",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 8616.5,
+    "status": "require_justification",
+    "created_at": "2025-11-13T07:15:48.581652",
+    "last_updated": "2025-11-15T10:36:26.467646"
+  },
+  "61": {
+    "earning_id": "61",
+    "employee_id": "46",
+    "cycle_id": "5",
+    "earning_type": "incentive",
+    "amount": 502.44,
+    "status": "rejected",
+    "created_at": "2025-10-26T14:28:02.001049",
+    "last_updated": "2025-10-31T15:18:41.175512"
+  },
+  "62": {
+    "earning_id": "62",
+    "employee_id": "47",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 2452.75,
+    "status": "pending",
+    "created_at": "2025-11-07T16:24:22.883360",
+    "last_updated": "2025-11-15T15:53:32.294976"
+  },
+  "63": {
+    "earning_id": "63",
+    "employee_id": "47",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 790.38,
+    "status": "pending",
+    "created_at": "2025-11-04T10:05:25.732356",
+    "last_updated": "2025-11-15T08:46:35.293033"
+  },
+  "64": {
+    "earning_id": "64",
+    "employee_id": "47",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 964.44,
+    "status": "approved",
+    "created_at": "2025-11-15T11:56:43.991332",
+    "last_updated": "2025-11-16T16:16:48.742133"
+  },
+  "65": {
+    "earning_id": "65",
+    "employee_id": "47",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 6479.08,
+    "status": "require_justification",
+    "created_at": "2025-11-08T11:13:29.628635",
+    "last_updated": "2025-11-14T06:58:44.140221"
+  },
+  "66": {
+    "earning_id": "66",
+    "employee_id": "47",
+    "cycle_id": "4",
+    "earning_type": "incentive",
+    "amount": 3420.94,
+    "status": "pending",
+    "created_at": "2025-10-14T17:45:31.799502",
+    "last_updated": "2025-10-17T14:05:50.919307"
+  },
+  "67": {
+    "earning_id": "67",
+    "employee_id": "48",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 2122.87,
+    "status": "pending",
+    "created_at": "2025-11-10T16:07:22.852262",
+    "last_updated": "2025-11-14T15:22:24.185793"
+  },
+  "68": {
+    "earning_id": "68",
+    "employee_id": "48",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 463.87,
+    "status": "approved",
+    "created_at": "2025-11-06T13:00:14.779243",
+    "last_updated": "2025-11-15T18:17:43.966156"
+  },
+  "69": {
+    "earning_id": "69",
+    "employee_id": "48",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 2732.62,
+    "status": "approved",
+    "created_at": "2025-11-13T10:51:45.231890",
+    "last_updated": "2025-11-15T13:23:02.294394"
+  },
+  "70": {
+    "earning_id": "70",
+    "employee_id": "48",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 677.34,
+    "status": "pending",
+    "created_at": "2025-11-06T06:12:52.669448",
+    "last_updated": "2025-11-14T07:55:17.596746"
+  },
+  "71": {
+    "earning_id": "71",
+    "employee_id": "50",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 4464.51,
+    "status": "approved",
+    "created_at": "2025-11-12T08:04:37.134476",
+    "last_updated": "2025-11-15T08:16:59.597586"
+  },
+  "72": {
+    "earning_id": "72",
+    "employee_id": "50",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 9441.01,
+    "status": "require_justification",
+    "created_at": "2025-11-07T09:54:43.024240",
+    "last_updated": "2025-11-14T16:35:56.475976"
+  },
+  "73": {
+    "earning_id": "73",
+    "employee_id": "50",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 7121.56,
+    "status": "require_justification",
+    "created_at": "2025-11-13T16:41:03.895336",
+    "last_updated": "2025-11-14T12:54:26.287347"
+  },
+  "74": {
+    "earning_id": "74",
+    "employee_id": "50",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 1690.75,
+    "status": "pending",
+    "created_at": "2025-11-10T13:23:33.795891",
+    "last_updated": "2025-11-15T17:14:03.291433"
+  },
+  "75": {
+    "earning_id": "75",
+    "employee_id": "50",
+    "cycle_id": "5",
+    "earning_type": "bonus",
+    "amount": 2480.33,
+    "status": "pending",
+    "created_at": "2025-11-01T06:47:14.723044",
+    "last_updated": "2025-11-02T07:58:15.206440"
+  },
+  "76": {
+    "earning_id": "76",
+    "employee_id": "50",
+    "cycle_id": "1",
+    "earning_type": "bonus",
+    "amount": 3145.23,
+    "status": "pending",
+    "created_at": "2025-09-01T12:51:01.621313",
+    "last_updated": "2025-09-05T10:15:06.496580"
+  },
+  "77": {
+    "earning_id": "77",
+    "employee_id": "54",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 1769.81,
+    "status": "pending",
+    "created_at": "2025-11-11T18:15:04.813432",
+    "last_updated": "2025-11-14T18:06:40.468143"
+  },
+  "78": {
+    "earning_id": "78",
+    "employee_id": "54",
+    "cycle_id": "6",
+    "earning_type": "commission",
+    "amount": 353.41,
+    "status": "approved",
+    "created_at": "2025-11-03T12:20:56.888869",
+    "last_updated": "2025-11-15T18:08:03.963762"
+  },
+  "79": {
+    "earning_id": "79",
+    "employee_id": "54",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 6555.72,
+    "status": "require_justification",
+    "created_at": "2025-11-09T07:06:43.058500",
+    "last_updated": "2025-11-15T10:54:24.421195"
+  },
+  "80": {
+    "earning_id": "80",
+    "employee_id": "57",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 5086.69,
+    "status": "require_justification",
+    "created_at": "2025-11-09T13:50:27.922682",
+    "last_updated": "2025-11-15T11:41:43.820960"
+  },
+  "81": {
+    "earning_id": "81",
+    "employee_id": "57",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 4569.66,
+    "status": "pending",
+    "created_at": "2025-11-08T15:12:06.107677",
+    "last_updated": "2025-11-15T15:45:04.621686"
+  },
+  "82": {
+    "earning_id": "82",
+    "employee_id": "57",
+    "cycle_id": "6",
+    "earning_type": "bonus",
+    "amount": 1544.42,
+    "status": "pending",
+    "created_at": "2025-11-11T10:22:26.504783",
+    "last_updated": "2025-11-14T08:15:08.835741"
+  },
+  "83": {
+    "earning_id": "83",
+    "employee_id": "60",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 757.93,
+    "status": "pending",
+    "created_at": "2025-11-15T08:09:30.323668",
+    "last_updated": "2025-11-16T10:23:00.542827"
+  },
+  "84": {
+    "earning_id": "84",
+    "employee_id": "60",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 4033.69,
+    "status": "pending",
+    "created_at": "2025-11-16T14:54:03.442563",
+    "last_updated": "2025-11-16T09:12:40.952631"
+  },
+  "85": {
+    "earning_id": "85",
+    "employee_id": "60",
+    "cycle_id": "6",
+    "earning_type": "allowance",
+    "amount": 895.52,
+    "status": "pending",
+    "created_at": "2025-11-13T13:44:44.490106",
+    "last_updated": "2025-11-14T15:36:21.646030"
+  },
+  "86": {
+    "earning_id": "86",
+    "employee_id": "60",
+    "cycle_id": "6",
+    "earning_type": "incentive",
+    "amount": 2599.42,
+    "status": "pending",
+    "created_at": "2025-11-10T18:58:02.520021",
+    "last_updated": "2025-11-15T06:40:14.726894"
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "1": {
+    "po_item_id": "POI001",
+    "purchase_order_id": "PO001",
+    "product_id": "P001",
+    "quantity": 48,
+    "unit_cost": 7695.14
+  },
+  "2": {
+    "po_item_id": "POI002",
+    "purchase_order_id": "PO002",
+    "product_id": "P002",
+    "quantity": 36,
+    "unit_cost": 33751.27
+  },
+  "3": {
+    "po_item_id": "POI003",
+    "purchase_order_id": "PO003",
+    "product_id": "P003",
+    "quantity": 46,
+    "unit_cost": 45383.02
+  },
+  "4": {
+    "po_item_id": "POI004",
+    "purchase_order_id": "PO004",
+    "product_id": "P004",
+    "quantity": 8,
+    "unit_cost": 22314.03
+  },
+  "5": {
+    "po_item_id": "POI005",
+    "purchase_order_id": "PO005",
+    "product_id": "P005",
+    "quantity": 23,
+    "unit_cost": 20834.37
+  },
+  "6": {
+    "po_item_id": "POI006",
+    "purchase_order_id": "PO006",
+    "product_id": "P006",
+    "quantity": 14,
+    "unit_cost": 33928.26
+  },
+  "7": {
+    "po_item_id": "POI007",
+    "purchase_order_id": "PO007",
+    "product_id": "P007",
+    "quantity": 23,
+    "unit_cost": 17968.27
+  },
+  "8": {
+    "po_item_id": "POI008",
+    "purchase_order_id": "PO008",
+    "product_id": "P008",
+    "quantity": 17,
+    "unit_cost": 33336.28
+  },
+  "9": {
+    "po_item_id": "POI009",
+    "purchase_order_id": "PO009",
+    "product_id": "P009",
+    "quantity": 5,
+    "unit_cost": 37092.94
+  },
+  "10": {
+    "po_item_id": "POI010",
+    "purchase_order_id": "PO010",
+    "product_id": "P010",
+    "quantity": 34,
+    "unit_cost": 35485.14
+  }
+}

@@ -1,0 +1,89 @@
+name: Validate Data Files
+permissions:
+  contents: read
+  pull-requests: write
+
+on:
+  push:
+    branches: [main, develop, main-new]
+    paths:
+      - "envs/**/data/*.json"
+      - ".github/workflows/validate-data.yaml"
+      - "scripts/validate_data_files.py"
+  pull_request:
+    branches: [main, develop, main-new]
+    paths:
+      - "envs/**/data/*.json"
+      - ".github/workflows/validate-data.yaml"
+      - "scripts/validate_data_files.py"
+  workflow_dispatch:
+
+jobs:
+  validate-data:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.10"
+
+      - name: Cache pip dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.cache/pip
+          key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+          restore-keys: |
+            ${{ runner.os }}-pip-
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Validate data files
+        id: validate
+        run: |
+          python scripts/validate_data_files.py --base envs
+        continue-on-error: true
+
+      - name: Comment PR with validation results
+        if: github.event_name == 'pull_request' && always()
+        uses: actions/github-script@v6
+        env:
+          VALIDATION_OUTCOME: ${{ steps.validate.outcome }}
+        with:
+          script: |
+            const outcome = process.env.VALIDATION_OUTCOME;
+            let comment = '';
+            
+            if (outcome === 'success') {
+              comment = '✅ **Data Files Validation Passed**\n\n';
+              comment += 'All JSON files in `envs/**/data/` are valid with:\n';
+              comment += '- Valid JSON syntax\n';
+              comment += '- No duplicate keys\n';
+              comment += '- Keys contain only text (no control characters)\n';
+              comment += '- No empty keys\n';
+            } else {
+              comment = '❌ **Data Files Validation Failed**\n\n';
+              comment += 'Please review the errors in the [workflow logs](https://github.com/' + context.repo.owner + '/' + context.repo.repo + '/actions/runs/' + context.runId + ').\n\n';
+              comment += 'Common issues:\n';
+              comment += '- Invalid JSON syntax\n';
+              comment += '- Duplicate keys in JSON objects\n';
+              comment += '- Control characters in key names\n';
+              comment += '- Empty key names\n';
+            }
+            
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: comment
+            });
+
+      - name: Fail if validation failed
+        if: steps.validate.outcome == 'failure'
+        run: exit 1

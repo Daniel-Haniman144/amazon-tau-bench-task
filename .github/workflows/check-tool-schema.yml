@@ -1,0 +1,133 @@
+name: Check Tool Schema Compliance
+
+on:
+  pull_request:
+    paths:
+      - "envs/**/tools/**/*.py"
+
+jobs:
+  validate-tool-schema:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+
+      - name: Get changed Python files in tools directories
+        id: changed-files
+        run: |
+          git fetch origin ${{ github.base_ref }}
+          CHANGED_FILES=$(git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD | grep -E 'envs/.*/tools/.*\.py$' | grep -v '__init__.py' || true)
+
+          if [ -z "$CHANGED_FILES" ]; then
+            echo "No tool files changed"
+            echo "has_changes=false" >> $GITHUB_OUTPUT
+          else
+            echo "Changed files:"
+            echo "$CHANGED_FILES"
+            echo "has_changes=true" >> $GITHUB_OUTPUT
+            echo "$CHANGED_FILES" > changed_files.txt
+          fi
+
+      - name: Validate tool schema compliance
+        if: steps.changed-files.outputs.has_changes == 'true'
+        run: |
+          echo "Validating tool schema compliance..."
+          echo "Checking for:"
+          echo "  1. Descriptions not wrapped in parentheses (tuples)"
+          echo "  2. Required parameters have validation and are in 'required' array"
+          echo "  3. Optional parameters are not in 'required' array"
+          echo "  4. Empty 'required' array when all parameters are optional"
+          echo "  5. All fields have 'description' even if they're objects"
+          echo ""
+
+          FAILED=0
+          while IFS= read -r file; do
+              if [ -f "$file" ]; then
+                  echo "Validating $file..."
+                  if ! python3 scripts/validate_tool_schema.py "$file"; then
+                      FAILED=1
+                  fi
+              fi
+          done < changed_files.txt
+
+          if [ $FAILED -eq 1 ]; then
+              echo ""
+              echo "=================================="
+              echo "Tool schema validation FAILED!"
+              echo "=================================="
+              echo ""
+              echo "Common issues and fixes:"
+              echo ""
+              echo "RULE 1: Description wrapped in parentheses (creates tuple)"
+              echo "  Bad:  'description': ('Line 1', 'Line 2',)"
+              echo "  Good: 'description': 'Line 1 Line 2'"
+              echo ""
+              echo "RULE 2: Required parameters missing from 'required' array"
+              echo "  Parameters without defaults in invoke() must be in 'required' array"
+              echo ""
+              echo "RULE 3: Optional parameters in 'required' array"
+              echo "  Parameters with defaults should NOT be in 'required' array"
+              echo ""
+              echo "RULE 4: Non-empty 'required' when all parameters are optional"
+              echo "  If all parameters have defaults, 'required' should be []"
+              echo ""
+              echo "RULE 5: Missing 'description' field"
+              echo "  All fields in get_info (including objects) must have 'description'"
+              echo ""
+              exit 1
+          else
+              echo ""
+              echo "✓ All tool schema validations passed!"
+          fi
+
+      - name: Comment on PR
+        if: failure() && steps.changed-files.outputs.has_changes == 'true'
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const comment = `## ❌ Tool Schema Validation Failed
+
+            The tool schema validation has detected issues with one or more changed tool files.
+
+            ### Validation Rules:
+
+            1. **Description Format**: Descriptions must be wrapped in double quotes (\`"\`), not parentheses which create tuples
+               - ❌ Bad: \`"description": ("Line 1", "Line 2",)\`
+               - ✅ Good: \`"description": "Line 1 Line 2"\`
+
+            2. **Required Parameters**: All parameters without default values in \`invoke()\` must:
+               - Have validation in the implementation
+               - Be listed in the \`"required"\` array in \`get_info()\`
+
+            3. **Optional Parameters**: All parameters with default values must:
+               - NOT have validation for missing values
+               - NOT be in the \`"required"\` array
+
+            4. **Empty Required Array**: When all parameters are optional (have defaults):
+               - The \`"required"\` array should be \`[]\`
+
+            5. **Description Fields**: All fields in \`get_info()\` must have \`"description"\`:
+               - This includes object-type fields like \`"parameters"\`
+               - All nested properties must have descriptions
+
+            Please check the workflow logs above for specific errors and fix them before merging.`;
+
+            github.rest.issues.createComment({
+                issue_number: context.issue.number,
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                body: comment
+            });

@@ -1,0 +1,388 @@
+name: Check Tool Naming Conventions
+
+on:
+    pull_request:
+        paths:
+            - "envs/**/tools/**/*.py"
+
+jobs:
+    check-naming:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.10"
+
+            - name: Get changed Python files in tools directories
+              id: changed-files
+              run: |
+                  git fetch origin ${{ github.base_ref }}
+                  CHANGED_FILES=$(git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD | grep -E 'envs/.*/tools/.*\.py$' | grep -v '__init__.py' || true)
+
+                  if [ -z "$CHANGED_FILES" ]; then
+                    echo "No tool files changed"
+                    echo "has_changes=false" >> $GITHUB_OUTPUT
+                  else
+                    echo "Changed files:"
+                    echo "$CHANGED_FILES"
+                    echo "has_changes=true" >> $GITHUB_OUTPUT
+                    echo "$CHANGED_FILES" > changed_files.txt
+                  fi
+
+            - name: Check naming conventions
+              if: steps.changed-files.outputs.has_changes == 'true'
+              id: check-naming
+              shell: python
+              run: |
+                  import os
+                  import sys
+                  import re
+                  import ast
+                  import json
+                  from pathlib import Path
+
+                  def snake_to_pascal(snake_str):
+                      """Convert snake_case to PascalCase"""
+                      components = snake_str.split('_')
+                      return ''.join(x.title() for x in components)
+
+                  def pascal_to_snake(pascal_str):
+                      """Convert PascalCase to snake_case"""
+                      result = []
+                      for i, char in enumerate(pascal_str):
+                          if char.isupper() and i > 0:
+                              result.append('_')
+                          result.append(char.lower())
+                      return ''.join(result)
+
+                  def extract_class_name(content):
+                      """Extract the Tool class name from the file"""
+                      try:
+                          tree = ast.parse(content)
+                          for node in ast.walk(tree):
+                              if isinstance(node, ast.ClassDef):
+                                  if any(base.id == 'Tool' if hasattr(base, 'id') else False for base in node.bases):
+                                      return node.name
+                                  return node.name
+                      except Exception:
+                          pass
+                      return None
+
+                  def extract_tool_name_from_get_info(content):
+                      match = re.search(r'"name"\s*:\s*"([^"]+)"', content)
+                      if match:
+                          return match.group(1)
+                      return None
+
+                  def extract_parameters_from_get_info(content):
+                      try:
+                          get_info_match = re.search(r'def get_info\(.*?\).*?return\s+({.*?})\s*(?:def|\Z)', content, re.DOTALL)
+                          if not get_info_match:
+                              return None, None, False
+                          get_info_dict = get_info_match.group(1)
+                          
+                          # Check for oneOf or anyOf usage
+                          has_oneof = bool(re.search(r'"oneOf"\s*:\s*\[', get_info_dict))
+                          has_anyof = bool(re.search(r'"anyOf"\s*:\s*\[', get_info_dict))
+                          uses_alternative_requirements = has_oneof or has_anyof
+                          
+                          required_match = re.search(r'"required"\s*:\s*\[(.*?)\]', get_info_dict, re.DOTALL)
+                          required_params = set()
+                          if required_match:
+                              required_str = required_match.group(1)
+                              required_params = set(re.findall(r'"([^"]+)"', required_str))
+                          props_match = re.search(r'"properties"\s*:\s*{(.*?)}(?:\s*},|\s*})', get_info_dict, re.DOTALL)
+                          all_params = set()
+                          if props_match:
+                              props_str = props_match.group(1)
+                              all_params = set(re.findall(r'"([^"]+)"\s*:\s*{', props_str))
+                          optional_params = all_params - required_params
+                          return required_params, optional_params, uses_alternative_requirements
+                      except Exception as e:
+                          print(f"Warning: Could not parse parameters: {e}")
+                          return None, None, False
+
+                  def extract_invoke_parameters(content):
+                      try:
+                          tree = ast.parse(content)
+                          for node in ast.walk(tree):
+                              if isinstance(node, ast.ClassDef):
+                                  for item in node.body:
+                                      if isinstance(item, ast.FunctionDef) and item.name == 'invoke':
+                                          required_params = set()
+                                          optional_params = set()
+                                          all_args = [arg.arg for arg in item.args.args if arg.arg not in ['self', 'cls', 'data']]
+                                          defaults_count = len(item.args.defaults)
+                                          if defaults_count > 0:
+                                              required_count = len(all_args) - defaults_count
+                                              if required_count > 0:
+                                                  required_params.update(all_args[:required_count])
+                                              optional_params.update(all_args[required_count:])
+                                          else:
+                                              required_params = set(all_args)
+                                          return required_params, optional_params
+                      except Exception as e:
+                          print(f"Warning: Could not parse invoke method: {e}")
+                          return None, None
+                      return None, None
+
+                  def check_tool_file(file_path):
+                      errors = []
+                      warnings = []
+                      file_name = Path(file_path).stem
+                      
+                      try:
+                          with open(file_path, 'r') as f:
+                              content = f.read()
+                      except Exception as e:
+                          return [f"Error reading file: {e}"], []
+                      
+                      # Extract class name
+                      class_name = extract_class_name(content)
+                      if not class_name:
+                          return [f"Could not find class definition extending Tool"], []
+                      
+                      # Extract tool name from get_info
+                      tool_name = extract_tool_name_from_get_info(content)
+                      if not tool_name:
+                          return [f"Could not find tool name in get_info method"], []
+                      
+                      # Check 1: File name must match tool name (both snake_case)
+                      if file_name != tool_name:
+                          errors.append(f"NAMING MISMATCH: File name '{file_name}.py' must match tool name '{tool_name}' from get_info")
+                      
+                      # Check 2: Class name must be PascalCase version of tool name
+                      expected_class_name = snake_to_pascal(tool_name)
+                      if class_name != expected_class_name:
+                          # Double check by converting class name back to snake_case
+                          class_as_snake = pascal_to_snake(class_name)
+                          if class_as_snake != tool_name:
+                              errors.append(f"CLASS NAME MISMATCH: Class '{class_name}' should be PascalCase version of tool name '{tool_name}' (expected: '{expected_class_name}')")
+                          else:
+                              # Class converts correctly to snake, so just a capitalization issue
+                              errors.append(f"CLASS NAME CASE ERROR: Class '{class_name}' should be '{expected_class_name}' (PascalCase with each word capitalized)")
+                      
+                      # Check 3: Verify class name is actually in PascalCase format
+                      if class_name and not class_name[0].isupper():
+                          errors.append(f"CLASS NAME FORMAT: Class name '{class_name}' must start with uppercase letter (PascalCase)")
+                      if class_name and '_' in class_name:
+                          errors.append(f"CLASS NAME FORMAT: Class name '{class_name}' should not contain underscores (use PascalCase, not snake_case)")
+                      
+                      # Check 4: Parameter consistency between get_info and invoke
+                      get_info_required, get_info_optional, uses_alternative_requirements = extract_parameters_from_get_info(content)
+                      invoke_required, invoke_optional = extract_invoke_parameters(content)
+                      
+                      if get_info_required is not None and invoke_required is not None:
+                          # If using oneOf or anyOf, all parameters should be optional in invoke()
+                          if uses_alternative_requirements:
+                              # Verify that all parameters defined in get_info are optional in invoke()
+                              all_get_info_params = get_info_required | get_info_optional if get_info_optional else get_info_required
+                              params_without_defaults = all_get_info_params & invoke_required
+                              if params_without_defaults:
+                                  errors.append(f"PARAMETER MISMATCH (oneOf/anyOf): All parameters {sorted(params_without_defaults)} must have default values in invoke() when using oneOf/anyOf constraints")
+                          else:
+                              # Standard validation: required params must match
+                              if get_info_required != invoke_required:
+                                  missing_in_invoke = get_info_required - invoke_required
+                                  missing_in_get_info = invoke_required - get_info_required
+                                  if missing_in_invoke:
+                                      errors.append(f"PARAMETER MISMATCH: {sorted(missing_in_invoke)} marked as required in get_info but not required in invoke() (missing default values)")
+                                  if missing_in_get_info:
+                                      errors.append(f"PARAMETER MISMATCH: {sorted(missing_in_get_info)} required in invoke() but not in get_info 'required' list")
+                      
+                      return errors, warnings
+
+                  def main():
+                      if not os.path.exists('changed_files.txt'):
+                          print("No changed files to check")
+                          return True
+                      with open('changed_files.txt', 'r') as f:
+                          changed_files = [line.strip() for line in f if line.strip()]
+                      all_errors = []
+                      all_warnings = []
+                      for file_path in changed_files:
+                          print(f"\nChecking: {file_path}")
+                          errors, warnings = check_tool_file(file_path)
+                          if errors:
+                              all_errors.append((file_path, errors))
+                              for error in errors:
+                                  print(f"  ❌ ERROR: {error}")
+                          if warnings:
+                              all_warnings.append((file_path, warnings))
+                              for warning in warnings:
+                                  print(f"  ⚠️  WARNING: {warning}")
+                          if not errors and not warnings:
+                              print(f"  ✅ OK - All naming conventions followed")
+                      
+                      report = {
+                          "has_errors": len(all_errors) > 0,
+                          "has_warnings": len(all_warnings) > 0,
+                          "files": []
+                      }
+                      
+                      for file_path, errors in all_errors:
+                          warnings = [w for path, warns in all_warnings if path == file_path for w in warns]
+                          report["files"].append({
+                              "path": file_path,
+                              "errors": errors,
+                              "warnings": warnings
+                          })
+                      
+                      for file_path, warnings in all_warnings:
+                          if not any(f["path"] == file_path for f in report["files"]):
+                              report["files"].append({
+                                  "path": file_path,
+                                  "errors": [],
+                                  "warnings": warnings
+                              })
+                      
+                      with open('naming_report.json', 'w') as f:
+                          json.dump(report, f, indent=2)
+                      
+                      if all_errors:
+                          print("\n" + "="*60)
+                          print("❌ NAMING CONVENTION VIOLATIONS DETECTED")
+                          print("="*60)
+                          return False
+                      
+                      if all_warnings:
+                          print("\n" + "="*60)
+                          print("⚠️  WARNINGS FOUND - Please review")
+                          print("="*60)
+                      
+                      print("\n" + "="*60)
+                      print("✅ All files pass naming convention checks")
+                      print("="*60)
+                      return True
+
+                  if __name__ == "__main__":
+                      success = main()
+                      sys.exit(0 if success else 1)
+
+            - name: Post PR Comment with Naming Results
+              if: steps.changed-files.outputs.has_changes == 'true' && always()
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const fs = require('fs');
+                      if (!fs.existsSync('naming_report.json')) {
+                        return;
+                      }
+                      const report = JSON.parse(fs.readFileSync('naming_report.json', 'utf8'));
+                      if (!report.has_errors && !report.has_warnings) {
+                        return;
+                      }
+
+                      let comment = '## 📛 Tool Naming Convention Check Results\n\n';
+
+                      if (report.has_errors) {
+                        comment += '### ❌ Errors Found\n\n';
+                      } else {
+                        comment += '### ⚠️ Warnings Found\n\n';
+                      }
+
+                      for (const file of report.files) {
+                        const hasErrors = file.errors && file.errors.length > 0;
+                        const hasWarnings = file.warnings && file.warnings.length > 0;
+                        const icon = hasErrors ? '❌' : '⚠️';
+                        
+                        comment += `#### ${icon} \`${file.path}\`\n\n`;
+                        
+                        if (hasErrors) {
+                          comment += '**Errors:**\n';
+                          for (const error of file.errors) {
+                            comment += `- ${error}\n`;
+                          }
+                          comment += '\n';
+                        }
+                        
+                        if (hasWarnings) {
+                          comment += '**Warnings:**\n';
+                          for (const warning of file.warnings) {
+                            comment += `- ${warning}\n`;
+                          }
+                          comment += '\n';
+                        }
+                      }
+
+                      comment += '---\n\n';
+                      comment += '### 📋 Naming Convention Requirements\n\n';
+                      comment += '1. **File name** must match tool name from `get_info()` in **snake_case**\n';
+                      comment += '   - Example: `get_user_profile.py`\n\n';
+                      comment += '2. **Class name** must be **PascalCase** version of tool name\n';
+                      comment += '   - Example: `GetUserProfile`\n';
+                      comment += '   - ✅ GOOD: `get_user_profile` → `GetUserProfile`\n';
+                      comment += '   - ❌ BAD: `getUserProfile`, `Get_User_Profile`, `getuserprofile`\n\n';
+                      comment += '3. **get_info name** must be in **snake_case**\n';
+                      comment += '   - Example: `"name": "get_user_profile"`\n\n';
+                      comment += '4. **Required parameters** in `get_info` must NOT have default values in `invoke()`\n';
+                      comment += '   - Exception: When using `oneOf` or `anyOf`, all parameters must have defaults\n\n';
+                      comment += '5. **Optional parameters** in `get_info` MUST have default values in `invoke()`\n\n';
+                      comment += '### Example:\n\n';
+                      comment += '```python\n';
+                      comment += '# File: get_user_profile.py\n\n';
+                      comment += 'class GetUserProfile(Tool):  # PascalCase\n';
+                      comment += '    @staticmethod\n';
+                      comment += '    def invoke(\n';
+                      comment += '        data: Dict[str, Any],\n';
+                      comment += '        user_id: str,  # Required - no default\n';
+                      comment += '        email: Optional[str] = None  # Optional - has default\n';
+                      comment += '    ) -> str:\n';
+                      comment += '        ...\n\n';
+                      comment += '    @staticmethod\n';
+                      comment += '    def get_info() -> Dict[str, Any]:\n';
+                      comment += '        return {\n';
+                      comment += '            "function": {\n';
+                      comment += '                "name": "get_user_profile",  # snake_case, matches file\n';
+                      comment += '                "parameters": {\n';
+                      comment += '                    "properties": {...},\n';
+                      comment += '                    "required": ["user_id"]  # user_id is required\n';
+                      comment += '                }\n';
+                      comment += '            }\n';
+                      comment += '        }\n';
+                      comment += '```\n\n';
+                      comment += '### Example with oneOf/anyOf:\n\n';
+                      comment += '```python\n';
+                      comment += '# File: get_employee.py\n\n';
+                      comment += 'class GetEmployee(Tool):\n';
+                      comment += '    @staticmethod\n';
+                      comment += '    def invoke(\n';
+                      comment += '        data: Dict[str, Any],\n';
+                      comment += '        employee_id: Optional[str] = None,  # Optional - has default\n';
+                      comment += '        email: Optional[str] = None  # Optional - has default\n';
+                      comment += '    ) -> str:\n';
+                      comment += '        # Must provide either employee_id OR email\n';
+                      comment += '        ...\n\n';
+                      comment += '    @staticmethod\n';
+                      comment += '    def get_info() -> Dict[str, Any]:\n';
+                      comment += '        return {\n';
+                      comment += '            "function": {\n';
+                      comment += '                "name": "get_employee",\n';
+                      comment += '                "parameters": {\n';
+                      comment += '                    "properties": {...},\n';
+                      comment += '                    "oneOf": [  # Alternative requirements\n';
+                      comment += '                        {"required": ["employee_id"]},\n';
+                      comment += '                        {"required": ["email"]}\n';
+                      comment += '                    ],\n';
+                      comment += '                    "required": []  # Empty when using oneOf/anyOf\n';
+                      comment += '                }\n';
+                      comment += '            }\n';
+                      comment += '        }\n';
+                      comment += '```\n';
+
+                      github.rest.issues.createComment({
+                        issue_number: context.issue.number,
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        body: comment
+                      });

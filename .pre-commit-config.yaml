@@ -1,0 +1,41 @@
+repos:
+  - repo: local
+    hooks:
+      - id: code-quality-check
+        name: Code Quality Checks
+        entry: python scripts/pre_commit_code_quality.py
+        language: python
+        files: 'envs/.*/tools/interface_[1-5]/.*\.py$'
+        exclude: '__init__\.py$'
+        pass_filenames: true
+        verbose: true
+
+      - id: tool-schema-validation
+        name: Tool Schema Compliance Validation
+        entry: python scripts/validate_tool_schema.py
+        language: python
+        files: 'envs/.*/tools/interface_[1-5]/.*\.py$'
+        exclude: '__init__\.py$'
+        pass_filenames: true
+        verbose: true
+
+      - id: tool-functionality-check
+        name: Tool Functionality Tests
+        entry: python scripts/pre_commit_tool_functionality.py
+        language: python
+        files: 'envs/.*/tools/interface_[1-5]/.*\.py$'
+        exclude: '__init__\.py$'
+        pass_filenames: true
+        verbose: true
+
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+        files: 'envs/.*/tools/interface_[1-5]/.*\.py$'
+      - id: end-of-file-fixer
+        files: 'envs/.*/tools/interface_[1-5]/.*\.py$'
+      - id: check-yaml
+      - id: check-json
+      - id: check-added-large-files
+        args: ['--maxkb=1000']

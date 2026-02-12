@@ -1,0 +1,72 @@
+{
+  "1": {
+    "product_id": "P001",
+    "name": "Laptop",
+    "description": "15-inch business laptop with 16GB RAM and 512GB SSD",
+    "supplier_id": "S001",
+    "unit_price": 7695.14
+  },
+  "2": {
+    "product_id": "P002",
+    "name": "Wireless Mouse",
+    "description": "Ergonomic wireless mouse with USB receiver",
+    "supplier_id": "S002",
+    "unit_price": 33751.27
+  },
+  "3": {
+    "product_id": "P003",
+    "name": "Mechanical Keyboard",
+    "description": "Backlit mechanical keyboard",
+    "supplier_id": "S003",
+    "unit_price": 45383.02
+  },
+  "4": {
+    "product_id": "P004",
+    "name": "Office Chair",
+    "description": "Ergonomic office chair with lumbar support",
+    "supplier_id": "S004",
+    "unit_price": 22314.03
+  },
+  "5": {
+    "product_id": "P005",
+    "name": "Monitor",
+    "description": "24-inch full HD LED monitor",
+    "supplier_id": "S005",
+    "unit_price": 20834.37
+  },
+  "6": {
+    "product_id": "P006",
+    "name": "Desk",
+    "description": "Wooden office desk",
+    "supplier_id": "S006",
+    "unit_price": 33928.26
+  },
+  "7": {
+    "product_id": "P007",
+    "name": "Printer",
+    "description": "All-in-one wireless printer",
+    "supplier_id": "S007",
+    "unit_price": 17968.27
+  },
+  "8": {
+    "product_id": "P008",
+    "name": "Headphones",
+    "description": "Noise-cancelling headphones",
+    "supplier_id": "S008",
+    "unit_price": 33336.28
+  },
+  "9": {
+    "product_id": "P009",
+    "name": "Webcam",
+    "description": "1080p HD webcam",
+    "supplier_id": "S009",
+    "unit_price": 37092.94
+  },
+  "10": {
+    "product_id": "P010",
+    "name": "External Hard Drive",
+    "description": "1TB portable hard drive",
+    "supplier_id": "S010",
+    "unit_price": 35485.14
+  }
+}

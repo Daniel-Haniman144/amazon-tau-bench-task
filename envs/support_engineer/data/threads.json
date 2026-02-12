@@ -1,0 +1,1109 @@
+{
+  "1": {
+    "thread_id": "1",
+    "channel_id": "1",
+    "thread_name": "main",
+    "description": "Main discussion thread for Support_General",
+    "status": "active",
+    "created_at": "2026-01-29 11:23:49",
+    "updated_at": "2026-01-29 13:37:40"
+  },
+  "2": {
+    "thread_id": "2",
+    "channel_id": "1",
+    "thread_name": "ticket-triage",
+    "description": "Ticket Triage",
+    "status": "archived",
+    "created_at": "2026-02-02 05:52:11",
+    "updated_at": "2026-02-02 17:07:28"
+  },
+  "3": {
+    "thread_id": "3",
+    "channel_id": "1",
+    "thread_name": "escalations",
+    "description": "Escalations",
+    "status": "active",
+    "created_at": "2026-02-01 13:00:46",
+    "updated_at": "2026-02-02 18:58:41"
+  },
+  "4": {
+    "thread_id": "4",
+    "channel_id": "1",
+    "thread_name": "knowledge-sharing",
+    "description": "Knowledge Sharing",
+    "status": "active",
+    "created_at": "2026-02-02 06:24:01",
+    "updated_at": "2026-02-02 18:53:05"
+  },
+  "5": {
+    "thread_id": "5",
+    "channel_id": "1",
+    "thread_name": "team-updates",
+    "description": "Team Updates",
+    "status": "active",
+    "created_at": "2026-01-30 09:53:14",
+    "updated_at": "2026-01-31 14:39:46"
+  },
+  "6": {
+    "thread_id": "6",
+    "channel_id": "1",
+    "thread_name": "sla-monitoring",
+    "description": "Sla Monitoring",
+    "status": "active",
+    "created_at": "2026-01-30 17:23:21",
+    "updated_at": "2026-02-01 19:16:24"
+  },
+  "7": {
+    "thread_id": "7",
+    "channel_id": "1",
+    "thread_name": "customer-communications",
+    "description": "Customer Communications",
+    "status": "active",
+    "created_at": "2026-01-30 17:13:02",
+    "updated_at": "2026-02-01 07:25:58"
+  },
+  "8": {
+    "thread_id": "8",
+    "channel_id": "1",
+    "thread_name": "shift-handoffs",
+    "description": "Shift Handoffs",
+    "status": "active",
+    "created_at": "2026-01-31 22:38:39",
+    "updated_at": "2026-02-01 16:32:29"
+  },
+  "9": {
+    "thread_id": "9",
+    "channel_id": "1",
+    "thread_name": "training-resources",
+    "description": "Training Resources",
+    "status": "active",
+    "created_at": "2026-02-01 08:13:32",
+    "updated_at": "2026-02-01 20:22:49"
+  },
+  "10": {
+    "thread_id": "10",
+    "channel_id": "2",
+    "thread_name": "main",
+    "description": "Main discussion thread for Billing_Accounts",
+    "status": "archived",
+    "created_at": "2026-01-28 13:20:42",
+    "updated_at": "2026-01-30 07:43:14"
+  },
+  "11": {
+    "thread_id": "11",
+    "channel_id": "2",
+    "thread_name": "payment-issues",
+    "description": "Payment Issues",
+    "status": "active",
+    "created_at": "2026-01-30 04:21:36",
+    "updated_at": "2026-02-02 07:03:53"
+  },
+  "12": {
+    "thread_id": "12",
+    "channel_id": "2",
+    "thread_name": "subscription-changes",
+    "description": "Subscription Changes",
+    "status": "active",
+    "created_at": "2026-01-29 20:00:05",
+    "updated_at": "2026-02-01 19:55:39"
+  },
+  "13": {
+    "thread_id": "13",
+    "channel_id": "2",
+    "thread_name": "refund-requests",
+    "description": "Refund Requests",
+    "status": "active",
+    "created_at": "2026-02-01 12:31:46",
+    "updated_at": "2026-02-02 12:11:47"
+  },
+  "14": {
+    "thread_id": "14",
+    "channel_id": "2",
+    "thread_name": "invoice-queries",
+    "description": "Invoice Queries",
+    "status": "active",
+    "created_at": "2026-02-02 07:48:34",
+    "updated_at": "2026-02-02 15:09:18"
+  },
+  "15": {
+    "thread_id": "15",
+    "channel_id": "2",
+    "thread_name": "account-upgrades",
+    "description": "Account Upgrades",
+    "status": "active",
+    "created_at": "2026-01-30 23:56:38",
+    "updated_at": "2026-02-02 15:26:34"
+  },
+  "16": {
+    "thread_id": "16",
+    "channel_id": "2",
+    "thread_name": "billing-disputes",
+    "description": "Billing Disputes",
+    "status": "active",
+    "created_at": "2026-01-29 15:25:17",
+    "updated_at": "2026-01-30 00:46:40"
+  },
+  "17": {
+    "thread_id": "17",
+    "channel_id": "2",
+    "thread_name": "payment-methods",
+    "description": "Payment Methods",
+    "status": "active",
+    "created_at": "2026-01-29 20:00:54",
+    "updated_at": "2026-02-01 00:19:00"
+  },
+  "18": {
+    "thread_id": "18",
+    "channel_id": "2",
+    "thread_name": "dunning-management",
+    "description": "Dunning Management",
+    "status": "active",
+    "created_at": "2026-02-01 23:06:02",
+    "updated_at": "2026-02-02 06:14:25"
+  },
+  "19": {
+    "thread_id": "19",
+    "channel_id": "3",
+    "thread_name": "main",
+    "description": "Main discussion thread for Security_Response",
+    "status": "active",
+    "created_at": "2026-01-29 20:09:32",
+    "updated_at": "2026-02-02 16:08:37"
+  },
+  "20": {
+    "thread_id": "20",
+    "channel_id": "3",
+    "thread_name": "active-threats",
+    "description": "Active Threats",
+    "status": "active",
+    "created_at": "2026-01-31 01:30:31",
+    "updated_at": "2026-02-01 07:51:50"
+  },
+  "21": {
+    "thread_id": "21",
+    "channel_id": "3",
+    "thread_name": "vulnerability-reports",
+    "description": "Vulnerability Reports",
+    "status": "active",
+    "created_at": "2026-02-01 08:28:36",
+    "updated_at": "2026-02-01 14:24:07"
+  },
+  "22": {
+    "thread_id": "22",
+    "channel_id": "3",
+    "thread_name": "incident-coordination",
+    "description": "Incident Coordination",
+    "status": "active",
+    "created_at": "2026-02-01 05:22:24",
+    "updated_at": "2026-02-01 08:08:12"
+  },
+  "23": {
+    "thread_id": "23",
+    "channel_id": "3",
+    "thread_name": "security-patches",
+    "description": "Security Patches",
+    "status": "active",
+    "created_at": "2026-01-31 02:12:30",
+    "updated_at": "2026-02-01 21:40:13"
+  },
+  "24": {
+    "thread_id": "24",
+    "channel_id": "3",
+    "thread_name": "access-reviews",
+    "description": "Access Reviews",
+    "status": "active",
+    "created_at": "2026-01-30 05:34:10",
+    "updated_at": "2026-01-31 17:53:27"
+  },
+  "25": {
+    "thread_id": "25",
+    "channel_id": "3",
+    "thread_name": "compliance-updates",
+    "description": "Compliance Updates",
+    "status": "active",
+    "created_at": "2026-02-01 01:12:42",
+    "updated_at": "2026-02-02 16:27:06"
+  },
+  "26": {
+    "thread_id": "26",
+    "channel_id": "3",
+    "thread_name": "threat-intelligence",
+    "description": "Threat Intelligence",
+    "status": "active",
+    "created_at": "2026-01-30 02:35:33",
+    "updated_at": "2026-01-30 08:44:05"
+  },
+  "27": {
+    "thread_id": "27",
+    "channel_id": "3",
+    "thread_name": "security-training",
+    "description": "Security Training",
+    "status": "active",
+    "created_at": "2026-01-30 00:33:39",
+    "updated_at": "2026-01-31 23:47:01"
+  },
+  "28": {
+    "thread_id": "28",
+    "channel_id": "4",
+    "thread_name": "main",
+    "description": "Main discussion thread for Engineering_Escalation",
+    "status": "active",
+    "created_at": "2026-01-27 20:59:50",
+    "updated_at": "2026-01-29 06:50:03"
+  },
+  "29": {
+    "thread_id": "29",
+    "channel_id": "4",
+    "thread_name": "critical-bugs",
+    "description": "Critical Bugs",
+    "status": "active",
+    "created_at": "2026-01-28 22:23:22",
+    "updated_at": "2026-02-02 14:18:43"
+  },
+  "30": {
+    "thread_id": "30",
+    "channel_id": "4",
+    "thread_name": "infrastructure-issues",
+    "description": "Infrastructure Issues",
+    "status": "active",
+    "created_at": "2026-01-31 23:29:10",
+    "updated_at": "2026-02-02 06:53:25"
+  },
+  "31": {
+    "thread_id": "31",
+    "channel_id": "4",
+    "thread_name": "deployment-coordination",
+    "description": "Deployment Coordination",
+    "status": "archived",
+    "created_at": "2026-01-30 05:26:32",
+    "updated_at": "2026-02-02 06:16:57"
+  },
+  "32": {
+    "thread_id": "32",
+    "channel_id": "4",
+    "thread_name": "code-reviews",
+    "description": "Code Reviews",
+    "status": "active",
+    "created_at": "2026-01-31 08:31:47",
+    "updated_at": "2026-02-02 00:37:26"
+  },
+  "33": {
+    "thread_id": "33",
+    "channel_id": "4",
+    "thread_name": "performance-issues",
+    "description": "Performance Issues",
+    "status": "active",
+    "created_at": "2026-01-31 11:39:55",
+    "updated_at": "2026-02-02 09:24:48"
+  },
+  "34": {
+    "thread_id": "34",
+    "channel_id": "4",
+    "thread_name": "database-concerns",
+    "description": "Database Concerns",
+    "status": "active",
+    "created_at": "2026-02-01 23:26:33",
+    "updated_at": "2026-02-02 01:13:51"
+  },
+  "35": {
+    "thread_id": "35",
+    "channel_id": "4",
+    "thread_name": "api-problems",
+    "description": "Api Problems",
+    "status": "active",
+    "created_at": "2026-01-30 00:47:20",
+    "updated_at": "2026-01-31 19:36:59"
+  },
+  "36": {
+    "thread_id": "36",
+    "channel_id": "4",
+    "thread_name": "hotfix-tracking",
+    "description": "Hotfix Tracking",
+    "status": "active",
+    "created_at": "2026-01-31 12:01:03",
+    "updated_at": "2026-02-02 00:56:35"
+  },
+  "37": {
+    "thread_id": "37",
+    "channel_id": "5",
+    "thread_name": "main",
+    "description": "Main discussion thread for Accounts_Team",
+    "status": "active",
+    "created_at": "2026-01-31 00:57:03",
+    "updated_at": "2026-01-31 12:12:08"
+  },
+  "38": {
+    "thread_id": "38",
+    "channel_id": "5",
+    "thread_name": "really",
+    "description": "Throughout end put wide.",
+    "status": "active",
+    "created_at": "2026-02-02 06:20:21",
+    "updated_at": "2026-02-02 12:01:48"
+  },
+  "39": {
+    "thread_id": "39",
+    "channel_id": "5",
+    "thread_name": "past",
+    "description": "Candidate condition table oil Republican analysis always.",
+    "status": "active",
+    "created_at": "2026-02-02 10:35:19",
+    "updated_at": "2026-02-02 16:12:09"
+  },
+  "40": {
+    "thread_id": "40",
+    "channel_id": "5",
+    "thread_name": "language",
+    "description": "Beyond star for report.",
+    "status": "active",
+    "created_at": "2026-02-01 00:09:30",
+    "updated_at": "2026-02-02 15:18:08"
+  },
+  "41": {
+    "thread_id": "41",
+    "channel_id": "5",
+    "thread_name": "sure",
+    "description": "Feeling training design consider.",
+    "status": "active",
+    "created_at": "2026-02-01 12:29:18",
+    "updated_at": "2026-02-02 14:42:10"
+  },
+  "42": {
+    "thread_id": "42",
+    "channel_id": "5",
+    "thread_name": "bar",
+    "description": "Trouble court have song form idea pay wide.",
+    "status": "active",
+    "created_at": "2026-02-01 17:17:11",
+    "updated_at": "2026-02-02 09:44:42"
+  },
+  "43": {
+    "thread_id": "43",
+    "channel_id": "5",
+    "thread_name": "especially",
+    "description": "Opportunity important population sure show.",
+    "status": "active",
+    "created_at": "2026-02-02 00:50:50",
+    "updated_at": "2026-02-02 17:50:57"
+  },
+  "44": {
+    "thread_id": "44",
+    "channel_id": "5",
+    "thread_name": "hour",
+    "description": "Hope event human pass.",
+    "status": "active",
+    "created_at": "2026-02-01 13:28:30",
+    "updated_at": "2026-02-02 12:32:49"
+  },
+  "45": {
+    "thread_id": "45",
+    "channel_id": "5",
+    "thread_name": "sometimes",
+    "description": "Look manager stock professional I.",
+    "status": "active",
+    "created_at": "2026-02-01 12:12:32",
+    "updated_at": "2026-02-02 14:03:16"
+  },
+  "46": {
+    "thread_id": "46",
+    "channel_id": "6",
+    "thread_name": "main",
+    "description": "Main discussion thread for Major_Incidents",
+    "status": "active",
+    "created_at": "2026-01-31 14:52:58",
+    "updated_at": "2026-02-01 10:57:04"
+  },
+  "47": {
+    "thread_id": "47",
+    "channel_id": "6",
+    "thread_name": "root-cause-analysis",
+    "description": "Root Cause Analysis for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 22:10:33",
+    "updated_at": "2026-02-02 06:46:09"
+  },
+  "48": {
+    "thread_id": "48",
+    "channel_id": "6",
+    "thread_name": "mitigation-steps",
+    "description": "Mitigation Steps for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 23:24:06",
+    "updated_at": "2026-02-01 20:06:49"
+  },
+  "49": {
+    "thread_id": "49",
+    "channel_id": "6",
+    "thread_name": "customer-communication",
+    "description": "Customer Communication for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 15:55:09",
+    "updated_at": "2026-02-01 22:37:23"
+  },
+  "50": {
+    "thread_id": "50",
+    "channel_id": "6",
+    "thread_name": "post-incident-review",
+    "description": "Post Incident Review for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 10:48:12",
+    "updated_at": "2026-02-02 08:41:36"
+  },
+  "51": {
+    "thread_id": "51",
+    "channel_id": "6",
+    "thread_name": "timeline",
+    "description": "Timeline for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 09:20:38",
+    "updated_at": "2026-02-02 14:01:01"
+  },
+  "52": {
+    "thread_id": "52",
+    "channel_id": "6",
+    "thread_name": "action-items",
+    "description": "Action Items for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 18:53:16",
+    "updated_at": "2026-02-01 12:03:47"
+  },
+  "53": {
+    "thread_id": "53",
+    "channel_id": "7",
+    "thread_name": "main",
+    "description": "Main discussion thread for Medium_Low_Incidents",
+    "status": "active",
+    "created_at": "2026-01-31 08:55:09",
+    "updated_at": "2026-02-02 05:04:25"
+  },
+  "54": {
+    "thread_id": "54",
+    "channel_id": "7",
+    "thread_name": "root-cause-analysis",
+    "description": "Root Cause Analysis for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 11:17:24",
+    "updated_at": "2026-02-02 19:28:46"
+  },
+  "55": {
+    "thread_id": "55",
+    "channel_id": "7",
+    "thread_name": "mitigation-steps",
+    "description": "Mitigation Steps for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 01:55:37",
+    "updated_at": "2026-02-02 07:07:55"
+  },
+  "56": {
+    "thread_id": "56",
+    "channel_id": "7",
+    "thread_name": "customer-communication",
+    "description": "Customer Communication for this incident",
+    "status": "active",
+    "created_at": "2026-02-02 08:38:29",
+    "updated_at": "2026-02-02 17:13:00"
+  },
+  "57": {
+    "thread_id": "57",
+    "channel_id": "7",
+    "thread_name": "post-incident-review",
+    "description": "Post Incident Review for this incident",
+    "status": "active",
+    "created_at": "2026-02-02 04:46:40",
+    "updated_at": "2026-02-02 19:25:57"
+  },
+  "58": {
+    "thread_id": "58",
+    "channel_id": "7",
+    "thread_name": "timeline",
+    "description": "Timeline for this incident",
+    "status": "active",
+    "created_at": "2026-02-01 19:13:15",
+    "updated_at": "2026-02-02 17:53:44"
+  },
+  "59": {
+    "thread_id": "59",
+    "channel_id": "7",
+    "thread_name": "action-items",
+    "description": "Action Items for this incident",
+    "status": "active",
+    "created_at": "2026-02-02 01:53:59",
+    "updated_at": "2026-02-02 08:29:29"
+  },
+  "60": {
+    "thread_id": "60",
+    "channel_id": "8",
+    "thread_name": "main",
+    "description": "Main discussion thread for SLA_Violations",
+    "status": "active",
+    "created_at": "2026-02-02 06:28:01",
+    "updated_at": "2026-02-02 09:31:14"
+  },
+  "61": {
+    "thread_id": "61",
+    "channel_id": "8",
+    "thread_name": "good",
+    "description": "Economic else skill draw.",
+    "status": "active",
+    "created_at": "2026-02-02 11:30:33",
+    "updated_at": "2026-02-02 17:54:55"
+  },
+  "62": {
+    "thread_id": "62",
+    "channel_id": "8",
+    "thread_name": "edge",
+    "description": "Away arrive six baby take financial.",
+    "status": "active",
+    "created_at": "2026-02-02 10:41:56",
+    "updated_at": "2026-02-02 16:45:37"
+  },
+  "63": {
+    "thread_id": "63",
+    "channel_id": "8",
+    "thread_name": "benefit",
+    "description": "Bill artist might than various much per.",
+    "status": "archived",
+    "created_at": "2026-02-02 15:44:29",
+    "updated_at": "2026-02-02 19:30:52"
+  },
+  "64": {
+    "thread_id": "64",
+    "channel_id": "8",
+    "thread_name": "onto",
+    "description": "Leg education simply moment fight.",
+    "status": "active",
+    "created_at": "2026-02-02 08:21:10",
+    "updated_at": "2026-02-02 08:35:01"
+  },
+  "65": {
+    "thread_id": "65",
+    "channel_id": "9",
+    "thread_name": "main",
+    "description": "Main discussion thread for Security_Operations",
+    "status": "active",
+    "created_at": "2026-01-28 21:28:13",
+    "updated_at": "2026-01-30 11:28:01"
+  },
+  "66": {
+    "thread_id": "66",
+    "channel_id": "9",
+    "thread_name": "vulnerability-assessment",
+    "description": "Vulnerability Assessment for security incident",
+    "status": "active",
+    "created_at": "2026-02-01 09:43:41",
+    "updated_at": "2026-02-01 18:14:18"
+  },
+  "67": {
+    "thread_id": "67",
+    "channel_id": "9",
+    "thread_name": "containment-actions",
+    "description": "Containment Actions for security incident",
+    "status": "active",
+    "created_at": "2026-01-30 03:35:37",
+    "updated_at": "2026-02-01 12:17:03"
+  },
+  "68": {
+    "thread_id": "68",
+    "channel_id": "9",
+    "thread_name": "evidence-collection",
+    "description": "Evidence Collection for security incident",
+    "status": "archived",
+    "created_at": "2026-02-01 21:07:14",
+    "updated_at": "2026-02-02 07:37:24"
+  },
+  "69": {
+    "thread_id": "69",
+    "channel_id": "9",
+    "thread_name": "remediation-plan",
+    "description": "Remediation Plan for security incident",
+    "status": "archived",
+    "created_at": "2026-02-01 17:18:53",
+    "updated_at": "2026-02-02 16:10:26"
+  },
+  "70": {
+    "thread_id": "70",
+    "channel_id": "9",
+    "thread_name": "affected-systems",
+    "description": "Affected Systems for security incident",
+    "status": "active",
+    "created_at": "2026-01-31 00:56:53",
+    "updated_at": "2026-01-31 04:03:01"
+  },
+  "71": {
+    "thread_id": "71",
+    "channel_id": "9",
+    "thread_name": "forensics",
+    "description": "Forensics for security incident",
+    "status": "archived",
+    "created_at": "2026-01-31 06:25:46",
+    "updated_at": "2026-02-02 05:20:13"
+  },
+  "72": {
+    "thread_id": "72",
+    "channel_id": "10",
+    "thread_name": "main",
+    "description": "Main discussion thread for General_Incidents_Internal",
+    "status": "archived",
+    "created_at": "2026-01-28 20:04:55",
+    "updated_at": "2026-01-30 12:09:27"
+  },
+  "73": {
+    "thread_id": "73",
+    "channel_id": "10",
+    "thread_name": "root-cause-analysis",
+    "description": "Root Cause Analysis for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 19:38:12",
+    "updated_at": "2026-02-01 15:56:33"
+  },
+  "74": {
+    "thread_id": "74",
+    "channel_id": "10",
+    "thread_name": "mitigation-steps",
+    "description": "Mitigation Steps for this incident",
+    "status": "archived",
+    "created_at": "2026-02-02 15:29:04",
+    "updated_at": "2026-02-02 15:43:38"
+  },
+  "75": {
+    "thread_id": "75",
+    "channel_id": "10",
+    "thread_name": "customer-communication",
+    "description": "Customer Communication for this incident",
+    "status": "active",
+    "created_at": "2026-01-29 10:11:02",
+    "updated_at": "2026-01-31 02:44:11"
+  },
+  "76": {
+    "thread_id": "76",
+    "channel_id": "10",
+    "thread_name": "post-incident-review",
+    "description": "Post Incident Review for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 13:47:19",
+    "updated_at": "2026-01-31 14:46:43"
+  },
+  "77": {
+    "thread_id": "77",
+    "channel_id": "10",
+    "thread_name": "timeline",
+    "description": "Timeline for this incident",
+    "status": "active",
+    "created_at": "2026-01-29 00:09:37",
+    "updated_at": "2026-02-01 08:33:04"
+  },
+  "78": {
+    "thread_id": "78",
+    "channel_id": "10",
+    "thread_name": "action-items",
+    "description": "Action Items for this incident",
+    "status": "active",
+    "created_at": "2026-01-31 04:21:24",
+    "updated_at": "2026-02-01 21:59:58"
+  },
+  "79": {
+    "thread_id": "79",
+    "channel_id": "11",
+    "thread_name": "main",
+    "description": "Main discussion thread for #announcements",
+    "status": "archived",
+    "created_at": "2026-01-29 22:41:45",
+    "updated_at": "2026-01-31 18:32:54"
+  },
+  "80": {
+    "thread_id": "80",
+    "channel_id": "11",
+    "thread_name": "true",
+    "description": "Trip guy whatever of major.",
+    "status": "active",
+    "created_at": "2026-02-01 10:04:29",
+    "updated_at": "2026-02-02 06:42:51"
+  },
+  "81": {
+    "thread_id": "81",
+    "channel_id": "11",
+    "thread_name": "page",
+    "description": "Under today become why.",
+    "status": "active",
+    "created_at": "2026-02-02 07:09:00",
+    "updated_at": "2026-02-02 17:12:51"
+  },
+  "82": {
+    "thread_id": "82",
+    "channel_id": "11",
+    "thread_name": "later",
+    "description": "Order even just free.",
+    "status": "archived",
+    "created_at": "2026-02-01 08:15:20",
+    "updated_at": "2026-02-02 03:15:48"
+  },
+  "83": {
+    "thread_id": "83",
+    "channel_id": "11",
+    "thread_name": "baby",
+    "description": "Clearly drug all any down reflect.",
+    "status": "active",
+    "created_at": "2026-02-01 09:41:50",
+    "updated_at": "2026-02-02 02:51:26"
+  },
+  "84": {
+    "thread_id": "84",
+    "channel_id": "11",
+    "thread_name": "continue",
+    "description": "Technology notice reveal establish wall tree.",
+    "status": "active",
+    "created_at": "2026-01-30 22:25:24",
+    "updated_at": "2026-02-01 09:27:43"
+  },
+  "85": {
+    "thread_id": "85",
+    "channel_id": "12",
+    "thread_name": "main",
+    "description": "Main discussion thread for #random",
+    "status": "active",
+    "created_at": "2026-01-30 07:04:37",
+    "updated_at": "2026-01-31 20:17:08"
+  },
+  "86": {
+    "thread_id": "86",
+    "channel_id": "12",
+    "thread_name": "voice",
+    "description": "Often school front Republican task.",
+    "status": "active",
+    "created_at": "2026-01-31 13:25:42",
+    "updated_at": "2026-02-01 13:18:26"
+  },
+  "87": {
+    "thread_id": "87",
+    "channel_id": "12",
+    "thread_name": "science",
+    "description": "Three national picture door people election something maintain.",
+    "status": "active",
+    "created_at": "2026-02-02 03:45:15",
+    "updated_at": "2026-02-02 14:37:43"
+  },
+  "88": {
+    "thread_id": "88",
+    "channel_id": "12",
+    "thread_name": "huge",
+    "description": "Should financial necessary he shake.",
+    "status": "active",
+    "created_at": "2026-02-01 20:59:50",
+    "updated_at": "2026-02-02 14:46:39"
+  },
+  "89": {
+    "thread_id": "89",
+    "channel_id": "12",
+    "thread_name": "throughout",
+    "description": "Include effect husband term very.",
+    "status": "active",
+    "created_at": "2026-02-01 01:14:47",
+    "updated_at": "2026-02-01 12:20:00"
+  },
+  "90": {
+    "thread_id": "90",
+    "channel_id": "13",
+    "thread_name": "main",
+    "description": "Main discussion thread for #engineering",
+    "status": "active",
+    "created_at": "2026-01-29 21:02:11",
+    "updated_at": "2026-01-31 20:32:27"
+  },
+  "91": {
+    "thread_id": "91",
+    "channel_id": "13",
+    "thread_name": "citizen",
+    "description": "Sometimes factor represent economy class it society.",
+    "status": "active",
+    "created_at": "2026-01-31 23:26:13",
+    "updated_at": "2026-02-01 19:57:52"
+  },
+  "92": {
+    "thread_id": "92",
+    "channel_id": "13",
+    "thread_name": "stock",
+    "description": "Information free once free.",
+    "status": "active",
+    "created_at": "2026-02-01 02:22:09",
+    "updated_at": "2026-02-02 09:23:35"
+  },
+  "93": {
+    "thread_id": "93",
+    "channel_id": "13",
+    "thread_name": "yourself",
+    "description": "Almost us quickly pretty late subject.",
+    "status": "archived",
+    "created_at": "2026-02-01 19:28:34",
+    "updated_at": "2026-02-02 01:26:13"
+  },
+  "94": {
+    "thread_id": "94",
+    "channel_id": "13",
+    "thread_name": "rate",
+    "description": "Available wait yet after environment care.",
+    "status": "active",
+    "created_at": "2026-01-31 05:21:35",
+    "updated_at": "2026-02-02 00:05:00"
+  },
+  "95": {
+    "thread_id": "95",
+    "channel_id": "13",
+    "thread_name": "tough",
+    "description": "Turn piece project approach easy control.",
+    "status": "active",
+    "created_at": "2026-01-30 09:07:21",
+    "updated_at": "2026-01-30 12:40:19"
+  },
+  "96": {
+    "thread_id": "96",
+    "channel_id": "13",
+    "thread_name": "very",
+    "description": "Six across some be born pick feel.",
+    "status": "active",
+    "created_at": "2026-02-01 03:40:41",
+    "updated_at": "2026-02-02 18:18:54"
+  },
+  "97": {
+    "thread_id": "97",
+    "channel_id": "14",
+    "thread_name": "main",
+    "description": "Main discussion thread for #support-team",
+    "status": "active",
+    "created_at": "2026-02-02 07:48:59",
+    "updated_at": "2026-02-02 07:58:30"
+  },
+  "98": {
+    "thread_id": "98",
+    "channel_id": "14",
+    "thread_name": "performance",
+    "description": "Child bring director child.",
+    "status": "active",
+    "created_at": "2026-02-02 17:56:15",
+    "updated_at": "2026-02-02 18:42:12"
+  },
+  "99": {
+    "thread_id": "99",
+    "channel_id": "14",
+    "thread_name": "truth",
+    "description": "Wonder understand adult which Mr by.",
+    "status": "active",
+    "created_at": "2026-02-02 14:20:32",
+    "updated_at": "2026-02-02 17:22:08"
+  },
+  "100": {
+    "thread_id": "100",
+    "channel_id": "14",
+    "thread_name": "officer",
+    "description": "Nice realize step where agency.",
+    "status": "active",
+    "created_at": "2026-02-02 12:19:54",
+    "updated_at": "2026-02-02 15:50:57"
+  },
+  "101": {
+    "thread_id": "101",
+    "channel_id": "14",
+    "thread_name": "impact",
+    "description": "Wait thought experience while.",
+    "status": "active",
+    "created_at": "2026-02-02 09:38:38",
+    "updated_at": "2026-02-02 13:41:08"
+  },
+  "102": {
+    "thread_id": "102",
+    "channel_id": "14",
+    "thread_name": "live",
+    "description": "Dream set father senior event discuss you.",
+    "status": "active",
+    "created_at": "2026-02-02 14:33:26",
+    "updated_at": "2026-02-02 17:40:24"
+  },
+  "103": {
+    "thread_id": "103",
+    "channel_id": "14",
+    "thread_name": "style",
+    "description": "Player year management early act control future even.",
+    "status": "active",
+    "created_at": "2026-02-02 19:18:02",
+    "updated_at": "2026-02-02 19:36:50"
+  },
+  "104": {
+    "thread_id": "104",
+    "channel_id": "15",
+    "thread_name": "main",
+    "description": "Main discussion thread for #product-updates",
+    "status": "active",
+    "created_at": "2026-01-31 22:27:29",
+    "updated_at": "2026-02-01 13:24:11"
+  },
+  "105": {
+    "thread_id": "105",
+    "channel_id": "15",
+    "thread_name": "feature-releases",
+    "description": "Feature Releases",
+    "status": "active",
+    "created_at": "2026-02-02 12:37:24",
+    "updated_at": "2026-02-02 19:36:22"
+  },
+  "106": {
+    "thread_id": "106",
+    "channel_id": "15",
+    "thread_name": "beta-programs",
+    "description": "Beta Programs",
+    "status": "active",
+    "created_at": "2026-02-01 13:34:13",
+    "updated_at": "2026-02-01 19:44:52"
+  },
+  "107": {
+    "thread_id": "107",
+    "channel_id": "15",
+    "thread_name": "changelog",
+    "description": "Changelog",
+    "status": "active",
+    "created_at": "2026-02-02 12:23:16",
+    "updated_at": "2026-02-02 13:13:28"
+  },
+  "108": {
+    "thread_id": "108",
+    "channel_id": "15",
+    "thread_name": "feedback-collection",
+    "description": "Feedback Collection",
+    "status": "active",
+    "created_at": "2026-02-02 16:55:39",
+    "updated_at": "2026-02-02 17:09:01"
+  },
+  "109": {
+    "thread_id": "109",
+    "channel_id": "16",
+    "thread_name": "main",
+    "description": "Main discussion thread for #dev-team",
+    "status": "active",
+    "created_at": "2026-01-29 11:47:25",
+    "updated_at": "2026-01-31 02:24:54"
+  },
+  "110": {
+    "thread_id": "110",
+    "channel_id": "16",
+    "thread_name": "sprint-planning",
+    "description": "Sprint Planning",
+    "status": "archived",
+    "created_at": "2026-02-01 06:03:34",
+    "updated_at": "2026-02-01 15:13:00"
+  },
+  "111": {
+    "thread_id": "111",
+    "channel_id": "16",
+    "thread_name": "daily-standup",
+    "description": "Daily Standup",
+    "status": "archived",
+    "created_at": "2026-01-31 03:00:12",
+    "updated_at": "2026-02-02 04:47:38"
+  },
+  "112": {
+    "thread_id": "112",
+    "channel_id": "16",
+    "thread_name": "architecture-decisions",
+    "description": "Architecture Decisions",
+    "status": "active",
+    "created_at": "2026-01-29 17:42:44",
+    "updated_at": "2026-01-30 10:14:47"
+  },
+  "113": {
+    "thread_id": "113",
+    "channel_id": "16",
+    "thread_name": "tech-debt",
+    "description": "Tech Debt",
+    "status": "active",
+    "created_at": "2026-02-02 00:51:26",
+    "updated_at": "2026-02-02 19:48:20"
+  },
+  "114": {
+    "thread_id": "114",
+    "channel_id": "17",
+    "thread_name": "main",
+    "description": "Main discussion thread for #qa-testing",
+    "status": "active",
+    "created_at": "2026-01-30 06:46:20",
+    "updated_at": "2026-01-30 08:15:00"
+  },
+  "115": {
+    "thread_id": "115",
+    "channel_id": "17",
+    "thread_name": "test-plans",
+    "description": "Test Plans",
+    "status": "active",
+    "created_at": "2026-02-02 01:37:33",
+    "updated_at": "2026-02-02 07:59:16"
+  },
+  "116": {
+    "thread_id": "116",
+    "channel_id": "17",
+    "thread_name": "bug-reports",
+    "description": "Bug Reports",
+    "status": "active",
+    "created_at": "2026-01-30 11:44:46",
+    "updated_at": "2026-01-30 16:51:42"
+  },
+  "117": {
+    "thread_id": "117",
+    "channel_id": "17",
+    "thread_name": "automation",
+    "description": "Automation",
+    "status": "active",
+    "created_at": "2026-01-30 17:22:03",
+    "updated_at": "2026-01-31 09:17:16"
+  },
+  "118": {
+    "thread_id": "118",
+    "channel_id": "17",
+    "thread_name": "regression-testing",
+    "description": "Regression Testing",
+    "status": "active",
+    "created_at": "2026-02-01 07:41:52",
+    "updated_at": "2026-02-02 14:39:18"
+  },
+  "119": {
+    "thread_id": "119",
+    "channel_id": "18",
+    "thread_name": "main",
+    "description": "Main discussion thread for #customer-success",
+    "status": "active",
+    "created_at": "2026-02-01 19:02:51",
+    "updated_at": "2026-02-01 21:00:14"
+  },
+  "120": {
+    "thread_id": "120",
+    "channel_id": "18",
+    "thread_name": "onboarding",
+    "description": "Onboarding",
+    "status": "active",
+    "created_at": "2026-02-01 21:47:59",
+    "updated_at": "2026-02-02 03:05:02"
+  },
+  "121": {
+    "thread_id": "121",
+    "channel_id": "18",
+    "thread_name": "renewals",
+    "description": "Renewals",
+    "status": "active",
+    "created_at": "2026-02-02 00:40:06",
+    "updated_at": "2026-02-02 16:54:16"
+  },
+  "122": {
+    "thread_id": "122",
+    "channel_id": "18",
+    "thread_name": "upsells",
+    "description": "Upsells",
+    "status": "active",
+    "created_at": "2026-02-02 11:14:11",
+    "updated_at": "2026-02-02 12:48:13"
+  },
+  "123": {
+    "thread_id": "123",
+    "channel_id": "18",
+    "thread_name": "churn-prevention",
+    "description": "Churn Prevention",
+    "status": "active",
+    "created_at": "2026-02-02 00:23:13",
+    "updated_at": "2026-02-02 06:18:35"
+  }
+}

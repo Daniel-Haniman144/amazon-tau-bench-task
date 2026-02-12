@@ -1,0 +1,706 @@
+name: Check Tool Functionality
+
+on:
+    pull_request:
+        paths:
+            - "envs/**/tools/**/*.py"
+
+jobs:
+    test-tool-execution:
+        runs-on: ubuntu-latest
+        permissions:
+            contents: read
+            pull-requests: write
+
+        steps:
+            - name: Checkout code
+              uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+
+            - name: Set up Python
+              uses: actions/setup-python@v5
+              with:
+                  python-version: "3.10"
+
+            - name: Get changed Python files in tools directories
+              id: changed-files
+              run: |
+                  git fetch origin ${{ github.base_ref }}
+                  CHANGED_FILES=$(git diff --name-only --diff-filter=ACM origin/${{ github.base_ref }}...HEAD | grep -E 'envs/.*/tools/.*\.py$' | grep -v '__init__.py' || true)
+
+                  if [ -z "$CHANGED_FILES" ]; then
+                    echo "No tool files changed"
+                    echo "has_changes=false" >> $GITHUB_OUTPUT
+                  else
+                    echo "Changed files:"
+                    echo "$CHANGED_FILES"
+                    echo "has_changes=true" >> $GITHUB_OUTPUT
+                    echo "$CHANGED_FILES" > changed_files.txt
+                  fi
+
+            - name: Test tool execution
+              if: steps.changed-files.outputs.has_changes == 'true'
+              shell: python
+              run: |
+                  import os
+                  import sys
+                  import json
+                  import inspect
+                  import importlib.util
+                  import traceback
+                  from pathlib import Path
+                  from types import ModuleType
+
+                  class Tool:
+                      @staticmethod
+                      def invoke(data=None, **kwargs):
+                          return {"success": False, "error": "Tool not implemented"}
+
+                  def create_mock_module(name):
+                      module = ModuleType(name)
+                      sys.modules[name] = module
+                      return module
+
+                  tau_bench = create_mock_module('tau_bench')
+                  tau_bench_envs = create_mock_module('tau_bench.envs')
+                  tau_bench_envs_base = create_mock_module('tau_bench.envs.base')
+                  tau_bench_envs_tool = create_mock_module('tau_bench.envs.tool')
+                  tau_bench.envs = tau_bench_envs
+                  tau_bench_envs.base = tau_bench_envs_base
+                  tau_bench_envs.tool = tau_bench_envs_tool
+                  tau_bench_envs_tool.Tool = Tool
+                  tau_bench_envs_base.Tool = Tool
+
+                  def get_environment_from_path(file_path):
+                      parts = Path(file_path).parts
+                      if 'envs' in parts:
+                          env_idx = parts.index('envs')
+                          if len(parts) > env_idx + 1:
+                              return parts[env_idx + 1]
+                      return None
+
+                  def load_environment_data(env_name):
+                      env_data_path = Path('envs') / env_name / 'data'
+                      env_data = {}
+                      if env_data_path.exists():
+                          for data_file in env_data_path.glob('*.json'):
+                              try:
+                                  with open(data_file, 'r') as f:
+                                      key = data_file.stem
+                                      env_data[key] = json.load(f)
+                              except Exception as e:
+                                  print(f"  Warning: Could not load {data_file}: {e}")
+                      return env_data
+
+                  def load_tool_module(file_path):
+                      try:
+                          spec = importlib.util.spec_from_file_location("tool_module", file_path)
+                          if spec and spec.loader:
+                              module = importlib.util.module_from_spec(spec)
+                              spec.loader.exec_module(module)
+                              return module
+                          return None
+                      except Exception as e:
+                          print(f"  Failed to load module: {e}")
+                          traceback.print_exc()
+                          return None
+
+                  def get_tool_class(module):
+                      for name, obj in inspect.getmembers(module):
+                          if inspect.isclass(obj) and hasattr(obj, 'invoke') and hasattr(obj, 'get_info') and name not in ['Tool', 'ABC']:
+                              return obj
+                      return None
+
+                  def extract_value_from_data(env_data, param_name, param_info):
+                      """Extract realistic test values from environment data."""
+                      param_type = param_info.get('type', 'string')
+                      description = param_info.get('description', '').lower()
+                      for table_name, table_data in env_data.items():
+                          if isinstance(table_data, dict) and table_data:
+                              first_record = next(iter(table_data.values()))
+                              if isinstance(first_record, dict):
+                                  if param_name in first_record:
+                                      value = first_record[param_name]
+                                      if value is not None:
+                                          return value
+                                  for key, value in first_record.items():
+                                      if key.endswith('_id') and ('id' in param_name.lower() or param_name.lower() in key.lower()):
+                                          if value is not None:
+                                              return str(value)
+                                      if 'email' in param_name.lower() and 'email' in key.lower():
+                                          if value is not None:
+                                              return value
+                                      if 'name' in param_name.lower() and 'name' in key.lower():
+                                          if value is not None:
+                                              return value
+                                      if 'date' in param_name.lower() and 'date' in key.lower():
+                                          if value is not None:
+                                              return value
+                                      if 'status' in param_name.lower() and 'status' in key.lower():
+                                          if value is not None:
+                                              return value
+                      return None
+
+                  def generate_test_arguments(get_info_dict, env_data):
+                      try:
+                          func_info = get_info_dict.get('function', {})
+                          params = func_info.get('parameters', {})
+                          properties = params.get('properties', {})
+                          required = params.get('required', [])
+                          test_args = {}
+                          for param_name, param_info in properties.items():
+                              param_type = param_info.get('type', 'string')
+                              default = param_info.get('default')
+                              if default is not None and param_name not in required:
+                                  continue
+                              real_value = extract_value_from_data(env_data, param_name, param_info)
+                              if real_value is not None:
+                                  test_args[param_name] = real_value
+                                  continue
+                              if param_type == 'string':
+                                  if 'id' in param_name.lower():
+                                      test_args[param_name] = '1'
+                                  elif 'date' in param_name.lower():
+                                      test_args[param_name] = '2025-01-01'
+                                  elif 'email' in param_name.lower():
+                                      test_args[param_name] = 'test@example.com'
+                                  elif 'name' in param_name.lower():
+                                      test_args[param_name] = 'Test Name'
+                                  elif 'status' in param_name.lower():
+                                      test_args[param_name] = 'active'
+                                  else:
+                                      test_args[param_name] = 'test_value'
+                              elif param_type == 'number':
+                                  test_args[param_name] = 100.0
+                              elif param_type == 'integer':
+                                  test_args[param_name] = 1
+                              elif param_type == 'boolean':
+                                  test_args[param_name] = True
+                              elif param_type == 'array':
+                                  test_args[param_name] = []
+                              elif param_type == 'object':
+                                  test_args[param_name] = {}
+                          return test_args
+                      except Exception as e:
+                          print(f"  Warning: Could not generate test arguments: {e}")
+                          return {}
+
+                  def validate_get_info_schema(get_info, tool_name):
+                      """Validate get_info structure and return list of issues."""
+                      schema_errors = []
+                      schema_warnings = []
+                      if not isinstance(get_info, dict):
+                          schema_errors.append("get_info() must return a dictionary")
+                          return schema_errors, schema_warnings
+                      if 'type' not in get_info:
+                          schema_errors.append("Missing 'type' field in get_info root")
+                      elif get_info['type'] != 'function':
+                          schema_warnings.append(f"Unexpected 'type' value: {get_info['type']} (expected 'function')")
+                      if 'function' not in get_info:
+                          schema_errors.append("Missing 'function' field in get_info")
+                          return schema_errors, schema_warnings
+                      func = get_info['function']
+                      if 'name' not in func:
+                          schema_errors.append("Missing 'name' field in function")
+                      elif func['name'] != tool_name.lower():
+                          snake_case_class = ''.join(['_' + c.lower() if c.isupper() else c for c in tool_name]).lstrip('_')
+                          if func['name'] != snake_case_class:
+                              schema_warnings.append(f"Function name '{func['name']}' may not match tool class name '{tool_name}'")
+                      if 'description' not in func:
+                          schema_errors.append("Missing 'description' field in function")
+                      elif not func['description'] or not func['description'].strip():
+                          schema_errors.append("Function 'description' is empty")
+                      if 'parameters' not in func:
+                          schema_errors.append("Missing 'parameters' field in function")
+                          return schema_errors, schema_warnings
+                      params = func['parameters']
+                      if 'type' not in params:
+                          schema_errors.append("Missing 'type' field in parameters")
+                      elif params['type'] != 'object':
+                          schema_errors.append(f"Parameters 'type' must be 'object', got '{params['type']}'")
+                      if 'properties' not in params:
+                          schema_errors.append("Missing 'properties' field in parameters")
+                      else:
+                          for prop_name, prop_info in params['properties'].items():
+                              if not isinstance(prop_info, dict):
+                                  schema_errors.append(f"Property '{prop_name}' must be a dictionary")
+                                  continue
+                              if 'type' not in prop_info:
+                                  schema_errors.append(f"Missing 'type' for property '{prop_name}'")
+                              if 'description' not in prop_info:
+                                  schema_errors.append(f"Missing 'description' for property '{prop_name}'")
+                              elif not prop_info['description'] or not prop_info['description'].strip():
+                                  schema_warnings.append(f"Property '{prop_name}' has empty description")
+                      if 'required' not in params:
+                          schema_errors.append("CRITICAL: Missing 'required' field in parameters (must be present even if empty list)")
+                      else:
+                          required = params['required']
+                          if not isinstance(required, list):
+                              schema_errors.append(f"'required' field must be a list, got {type(required)}")
+                          elif 'properties' in params:
+                              for req_field in required:
+                                  if req_field not in params['properties']:
+                                      schema_errors.append(f"Required field '{req_field}' not in properties")
+                      return schema_errors, schema_warnings
+
+                  def validate_invoke_signature(tool_class, get_info):
+                      """Check if invoke signature matches get_info parameters."""
+                      sig_errors = []
+                      sig_warnings = []
+                      try:
+                          sig = inspect.signature(tool_class.invoke)
+                          params_list = list(sig.parameters.keys())
+                          if not params_list or params_list[0] != 'data':
+                              sig_errors.append("invoke() must have 'data' as first parameter")
+                              return sig_errors, sig_warnings
+                          invoke_params = set(params_list[1:])
+                          get_info_params = set(get_info.get('function', {}).get('parameters', {}).get('properties', {}).keys())
+                          missing_in_invoke = get_info_params - invoke_params
+                          missing_in_get_info = invoke_params - get_info_params
+                          if missing_in_invoke:
+                              sig_errors.append(f"Parameters in get_info but missing in invoke(): {missing_in_invoke}")
+                          if missing_in_get_info:
+                              sig_errors.append(f"Parameters in invoke() but missing in get_info: {missing_in_get_info}")
+                          required_params = get_info.get('function', {}).get('parameters', {}).get('required', [])
+                          for param_name in invoke_params:
+                              param = sig.parameters.get(param_name)
+                              if param:
+                                  has_default = param.default != inspect.Parameter.empty
+                                  is_required = param_name in required_params
+                                  if is_required and has_default:
+                                      sig_warnings.append(f"Parameter '{param_name}' is required but has default value in invoke()")
+                                  elif not is_required and not has_default:
+                                      sig_warnings.append(f"Parameter '{param_name}' is optional but has no default in invoke()")
+                      except Exception as e:
+                          sig_errors.append(f"Failed to validate invoke signature: {e}")
+                      return sig_errors, sig_warnings
+
+                  def check_data_mutations(tool_class, env_data, test_args):
+                      """Check if tool mutates the data dictionary."""
+                      mutation_warnings = []
+                      try:
+                          import copy
+                          data_before = copy.deepcopy(env_data)
+                          tool_class.invoke(env_data, **test_args)
+                          if env_data != data_before:
+                              mutation_warnings.append("CRITICAL: Tool mutates input data dictionary (use .copy() instead of .pop())")
+                      except Exception:
+                          pass
+                      return mutation_warnings
+
+                  def validate_tool(tool_class, env_name, env_data):
+                      errors = []
+                      warnings = []
+                      execution_details = {}
+                      try:
+                          get_info = tool_class.get_info()
+                          tool_name = tool_class.__name__
+                          func_name = get_info.get('function', {}).get('name', 'unknown')
+                          print(f"  Testing tool: {tool_name} (function: {func_name})")
+                          execution_details['tool_name'] = func_name
+                          execution_details['class_name'] = tool_name
+                          schema_errors, schema_warnings = validate_get_info_schema(get_info, tool_name)
+                          errors.extend(schema_errors)
+                          warnings.extend(schema_warnings)
+                          execution_details['schema_validation'] = {
+                              'errors': schema_errors,
+                              'warnings': schema_warnings
+                          }
+                          if not schema_errors:
+                              sig_errors, sig_warnings = validate_invoke_signature(tool_class, get_info)
+                              errors.extend(sig_errors)
+                              warnings.extend(sig_warnings)
+                              execution_details['signature_validation'] = {
+                                  'errors': sig_errors,
+                                  'warnings': sig_warnings
+                              }
+                          test_args = generate_test_arguments(get_info, env_data)
+                          print(f"  Generated test args: {list(test_args.keys())}")
+                          print(f"  Test arg values: {test_args}")
+                          execution_details['test_args'] = test_args
+                          execution_details['data_tables_used'] = list(env_data.keys())
+                          mutation_warnings = check_data_mutations(tool_class, env_data, test_args)
+                          warnings.extend(mutation_warnings)
+                          if mutation_warnings:
+                              execution_details['data_mutation_check'] = mutation_warnings
+                          execution_results = []
+                          try:
+                              print(f"  Invoking: {tool_class.__name__}.invoke(data, **{list(test_args.keys())})")
+                              result = tool_class.invoke(env_data, **test_args)
+                              print(f"  ✅ Tool executed successfully")
+                              test_result = {
+                                  'scenario': 'primary_test',
+                                  'executed': True,
+                                  'args': test_args
+                              }
+                              output_errors = []
+                              output_warnings = []
+                              if isinstance(result, str):
+                                  try:
+                                      parsed_result = json.loads(result)
+                                      test_result['output_type'] = 'JSON string (recommended)'
+                                      test_result['output'] = parsed_result
+                                      test_result['json_valid'] = True
+                                      if not isinstance(parsed_result, dict):
+                                          output_warnings.append(f"JSON output should be a dict, got {type(parsed_result)}")
+                                      else:
+                                          if 'success' not in parsed_result:
+                                              output_warnings.append("Best practice: JSON output should include 'success' field (True/False)")
+                                          else:
+                                              test_result['success_field'] = parsed_result['success']
+                                              if parsed_result['success'] is False and 'error' not in parsed_result:
+                                                  output_warnings.append("When success=False, should include 'error' field with message")
+                                              if parsed_result['success'] is False and 'error' in parsed_result:
+                                                  test_result['error_field'] = parsed_result['error']
+                                  except json.JSONDecodeError as e:
+                                      test_result['output_type'] = 'Plain string'
+                                      test_result['output'] = str(result)[:1000]
+                                      test_result['json_valid'] = False
+                                      output_errors.append(f"Tool returned non-JSON string output: {str(e)}")
+                              elif isinstance(result, dict):
+                                  test_result['output_type'] = 'Dictionary (should be JSON string)'
+                                  test_result['output'] = result
+                                  test_result['json_valid'] = True
+                                  output_warnings.append("Tool should return json.dumps(dict) string, not dict directly")
+                                  if 'success' not in result:
+                                      output_warnings.append("Best practice: Output should include 'success' field (True/False)")
+                                  if result.get('success') is False:
+                                      print(f"  Tool returned validation error (may be expected with test data)")
+                                      if 'error' in result:
+                                          test_result['validation_error'] = result['error']
+                                      else:
+                                          output_warnings.append("When success=False, should include 'error' field")
+                              else:
+                                  test_result['output_type'] = f'Other: {type(result).__name__}'
+                                  test_result['output'] = str(result)[:1000]
+                                  output_errors.append(f"Tool returned unexpected output type: {type(result).__name__} (expected JSON string)")
+                              if output_errors:
+                                  errors.extend(output_errors)
+                                  test_result['output_errors'] = output_errors
+                              if output_warnings:
+                                  warnings.extend(output_warnings)
+                                  test_result['output_warnings'] = output_warnings
+                              execution_results.append(test_result)
+                              test_edge_cases = True
+                              if test_edge_cases:
+                                  print(f"  Running edge case tests...")
+                                  edge_cases = [
+                                      {'name': 'missing_optional_params', 'args': {k: v for k, v in test_args.items() if k in get_info.get('function', {}).get('parameters', {}).get('required', [])}},
+                                      {'name': 'empty_strings', 'args': {k: '' if isinstance(v, str) else v for k, v in test_args.items()}},
+                                  ]
+                                  for edge_case in edge_cases[:1]:
+                                      try:
+                                          edge_result = tool_class.invoke(env_data, **edge_case['args'])
+                                          edge_test = {
+                                              'scenario': edge_case['name'],
+                                              'executed': True,
+                                              'args': edge_case['args'],
+                                              'output': str(edge_result)[:500] if not isinstance(edge_result, (dict, list)) else edge_result
+                                          }
+                                          execution_results.append(edge_test)
+                                          print(f"    Edge case '{edge_case['name']}' passed")
+                                      except Exception as e:
+                                          error_msg = str(e) if str(e) else f"{type(e).__name__} (no error message)"
+                                          print(f"    Edge case '{edge_case['name']}' failed: {type(e).__name__}: {error_msg}")
+                                          execution_results.append({
+                                              'scenario': edge_case['name'],
+                                              'executed': False,
+                                              'args': edge_case['args'],
+                                              'error': error_msg,
+                                              'error_type': type(e).__name__
+                                          })
+                              execution_details['test_results'] = execution_results
+                          except Exception as e:
+                              error_trace = traceback.format_exc()
+                              error_msg = str(e) if str(e) else f"{type(e).__name__} (no error message)"
+                              errors.append(f"Tool execution failed: {error_msg}")
+                              print(f"\n  ❌ EXECUTION ERROR:")
+                              print(f"  Exception Type: {type(e).__name__}")
+                              print(f"  Exception Message: {error_msg}")
+                              print(f"\n  Full Traceback:")
+                              print("  " + "\n  ".join(error_trace.split('\n')))
+                              execution_details['executed'] = False
+                              execution_details['error'] = error_msg
+                              execution_details['error_type'] = type(e).__name__
+                              execution_details['error_trace'] = error_trace
+                      except Exception as e:
+                          errors.append(f"Failed to validate tool: {str(e)}")
+                          execution_details['setup_error'] = str(e)
+                      return errors, warnings, execution_details
+
+                  def test_tool_file(file_path):
+                      print(f"\nTesting: {file_path}")
+                      env_name = get_environment_from_path(file_path)
+                      if not env_name:
+                          return [f"Could not determine environment from path"], [], {}
+                      print(f"  Environment: {env_name}")
+                      env_data = load_environment_data(env_name)
+                      print(f"  Loaded {len(env_data)} data tables")
+                      module = load_tool_module(file_path)
+                      if not module:
+                          return [f"Failed to load tool module"], [], {}
+                      tool_class = get_tool_class(module)
+                      if not tool_class:
+                          return [f"Could not find Tool class in module"], [], {}
+                      print(f"  Found tool class: {tool_class.__name__}")
+                      return validate_tool(tool_class, env_name, env_data)
+
+                  def main():
+                      if not os.path.exists('changed_files.txt'):
+                          print("No changed files to check")
+                          return True
+                      with open('changed_files.txt', 'r') as f:
+                          changed_files = [line.strip() for line in f if line.strip()]
+                      all_errors = []
+                      all_warnings = []
+                      all_execution_details = []
+                      for file_path in changed_files:
+                          errors, warnings, execution_details = test_tool_file(file_path)
+                          execution_details['file_path'] = file_path
+                          all_execution_details.append(execution_details)
+                          if errors:
+                              all_errors.append((file_path, errors))
+                          if warnings:
+                              all_warnings.append((file_path, warnings))
+                      report = {"has_errors": len(all_errors) > 0, "has_warnings": len(all_warnings) > 0, "files": []}
+                      for exec_details in all_execution_details:
+                          file_path = exec_details.get('file_path', 'unknown')
+                          file_errors = [e for path, errs in all_errors if path == file_path for e in errs]
+                          file_warnings = [w for path, warns in all_warnings if path == file_path for w in warns]
+                          test_results = exec_details.get('test_results', [])
+                          primary_result = next((r for r in test_results if r.get('scenario') == 'primary_test'), {})
+                          report["files"].append({
+                              "path": file_path,
+                              "tool_name": exec_details.get('tool_name', 'unknown'),
+                              "class_name": exec_details.get('class_name', 'unknown'),
+                              "schema_validation": exec_details.get('schema_validation', {}),
+                              "signature_validation": exec_details.get('signature_validation', {}),
+                              "data_mutation_check": exec_details.get('data_mutation_check', []),
+                              "test_args": exec_details.get('test_args', {}),
+                              "data_tables_used": exec_details.get('data_tables_used', []),
+                              "executed": primary_result.get('executed', False),
+                              "output_type": primary_result.get('output_type', 'unknown'),
+                              "output": primary_result.get('output', ''),
+                              "json_valid": primary_result.get('json_valid', False),
+                              "test_results": test_results,
+                              "error": exec_details.get('error', ''),
+                              "error_trace": exec_details.get('error_trace', ''),
+                              "errors": file_errors,
+                              "warnings": file_warnings
+                          })
+                      with open('functionality_report.json', 'w') as f:
+                          json.dump(report, f, indent=2)
+                      if all_errors:
+                          print("TOOL FUNCTIONALITY ERRORS DETECTED")
+                          return False
+                      print("All tools passed functionality checks!")
+                      return True
+
+                  if __name__ == "__main__":
+                      success = main()
+                      sys.exit(0 if success else 1)
+
+            - name: Post PR Comment with Execution Results
+              if: steps.changed-files.outputs.has_changes == 'true' && always()
+              uses: actions/github-script@v7
+              with:
+                  script: |
+                      const fs = require('fs');
+                      if (!fs.existsSync('functionality_report.json')) {
+                        console.log('No report file found');
+                        return;
+                      }
+                      const report = JSON.parse(fs.readFileSync('functionality_report.json', 'utf8'));
+                      let comment = '## Tool Functionality Test Results\n\n';
+                      if (!report.has_errors && !report.has_warnings) {
+                        comment += '### All tools passed functionality tests!\n\n';
+                      }
+                      for (const file of report.files) {
+                        const hasErrors = file.errors && file.errors.length > 0;
+                        const hasWarnings = file.warnings && file.warnings.length > 0;
+                        const statusIcon = hasErrors ? '❌ FAIL' : hasWarnings ? '⚠️ WARN' : '✅ PASS';
+                        comment += `### ${statusIcon}: ${file.path}\n\n`;
+                        comment += `**Tool Class:** \`${file.class_name}\`\n`;
+                        comment += `**Function Name:** \`${file.tool_name}\`\n\n`;
+                        
+                        // Schema Validation Section
+                        if (file.schema_validation) {
+                          const schemaErrors = file.schema_validation.errors || [];
+                          const schemaWarnings = file.schema_validation.warnings || [];
+                          const schemaStatus = schemaErrors.length > 0 ? '❌' : schemaWarnings.length > 0 ? '⚠️' : '✅';
+                          comment += `**Schema Validation:** ${schemaStatus}\n`;
+                          if (schemaErrors.length > 0) {
+                            comment += '<details><summary>❌ Schema Errors</summary>\n\n';
+                            for (const error of schemaErrors) {
+                              comment += `- ${error}\n`;
+                            }
+                            comment += '</details>\n\n';
+                          }
+                          if (schemaWarnings.length > 0) {
+                            comment += '<details><summary>⚠️ Schema Warnings</summary>\n\n';
+                            for (const warning of schemaWarnings) {
+                              comment += `- ${warning}\n`;
+                            }
+                            comment += '</details>\n\n';
+                          }
+                        }
+                        
+                        // Signature Validation Section
+                        if (file.signature_validation) {
+                          const sigErrors = file.signature_validation.errors || [];
+                          const sigWarnings = file.signature_validation.warnings || [];
+                          if (sigErrors.length > 0 || sigWarnings.length > 0) {
+                            const sigStatus = sigErrors.length > 0 ? '❌' : '⚠️';
+                            comment += `**Signature Validation:** ${sigStatus}\n`;
+                            if (sigErrors.length > 0) {
+                              comment += '<details><summary>❌ Signature Errors</summary>\n\n';
+                              for (const error of sigErrors) {
+                                comment += `- ${error}\n`;
+                              }
+                              comment += '</details>\n\n';
+                            }
+                            if (sigWarnings.length > 0) {
+                              comment += '<details><summary>⚠️ Signature Warnings</summary>\n\n';
+                              for (const warning of sigWarnings) {
+                                comment += `- ${warning}\n`;
+                              }
+                              comment += '</details>\n\n';
+                            }
+                          }
+                        }
+                        
+                        // Data Mutation Check
+                        if (file.data_mutation_check && file.data_mutation_check.length > 0) {
+                          comment += '**Data Mutation Check:** ⚠️\n';
+                          comment += '<details><summary>⚠️ Data Mutation Warnings</summary>\n\n';
+                          for (const warning of file.data_mutation_check) {
+                            comment += `- ${warning}\n`;
+                          }
+                          comment += '</details>\n\n';
+                        }
+                        
+                        if (file.data_tables_used && file.data_tables_used.length > 0) {
+                          comment += `**Database Tables:** ${file.data_tables_used.join(', ')}\n\n`;
+                        }
+                        
+                        comment += '<details>\n<summary>📋 Test Parameters (from DB)</summary>\n\n```json\n';
+                        comment += JSON.stringify(file.test_args, null, 2);
+                        comment += '\n```\n</details>\n\n';
+                        
+                        if (file.test_results && file.test_results.length > 0) {
+                          const primaryTest = file.test_results.find(r => r.scenario === 'primary_test');
+                          if (primaryTest && primaryTest.executed) {
+                            comment += '**Primary Test:** ✅ Executed\n';
+                            comment += `**Output Type:** ${primaryTest.output_type}\n`;
+                            if (primaryTest.json_valid !== undefined) {
+                              comment += `**JSON Valid:** ${primaryTest.json_valid ? '✅' : '❌'}\n`;
+                            }
+                            if (primaryTest.success_field !== undefined) {
+                              comment += `**Success Field:** ${primaryTest.success_field ? '✅ True' : '⚠️ False'}\n`;
+                              if (primaryTest.error_field) {
+                                comment += `**Error Message:** ${primaryTest.error_field}\n`;
+                              }
+                            }
+                            comment += '\n';
+                            
+                            // Output validation messages
+                            if (primaryTest.output_errors && primaryTest.output_errors.length > 0) {
+                              comment += '<details><summary>❌ Output Validation Errors</summary>\n\n';
+                              for (const error of primaryTest.output_errors) {
+                                comment += `- ${error}\n`;
+                              }
+                              comment += '</details>\n\n';
+                            }
+                            if (primaryTest.output_warnings && primaryTest.output_warnings.length > 0) {
+                              comment += '<details><summary>⚠️ Output Best Practices</summary>\n\n';
+                              for (const warning of primaryTest.output_warnings) {
+                                comment += `- ${warning}\n`;
+                              }
+                              comment += '</details>\n\n';
+                            }
+                            
+                            if (primaryTest.output) {
+                              comment += '<details>\n<summary>🔍 Primary Test Output</summary>\n\n```json\n';
+                              if (typeof primaryTest.output === 'object') {
+                                comment += JSON.stringify(primaryTest.output, null, 2);
+                              } else {
+                                comment += String(primaryTest.output);
+                              }
+                              comment += '\n```\n</details>\n\n';
+                            }
+                          }
+                          
+                          const edgeCases = file.test_results.filter(r => r.scenario !== 'primary_test');
+                          if (edgeCases.length > 0) {
+                            comment += `**Edge Cases Tested:** ${edgeCases.length}\n\n`;
+                            comment += '<details>\n<summary>🧪 Edge Case Results</summary>\n\n';
+                            for (const edgeCase of edgeCases) {
+                              const status = edgeCase.executed ? '✅' : '❌';
+                              comment += `**${status} ${edgeCase.scenario}**\n`;
+                              if (edgeCase.error) {
+                                comment += `- Error: ${edgeCase.error}\n`;
+                              } else if (edgeCase.output) {
+                                comment += '```json\n';
+                                if (typeof edgeCase.output === 'object') {
+                                  comment += JSON.stringify(edgeCase.output, null, 2);
+                                } else {
+                                  comment += String(edgeCase.output);
+                                }
+                                comment += '\n```\n';
+                              }
+                              comment += '\n';
+                            }
+                            comment += '</details>\n\n';
+                          }
+                        } else if (file.executed) {
+                          comment += '**Execution Status:** ✅ Success\n\n';
+                          comment += `**Output Type:** ${file.output_type}\n\n`;
+                          if (file.output) {
+                            comment += '<details>\n<summary>Tool Output</summary>\n\n```json\n';
+                            if (typeof file.output === 'object') {
+                              comment += JSON.stringify(file.output, null, 2);
+                            } else {
+                              comment += String(file.output);
+                            }
+                            comment += '\n```\n</details>\n\n';
+                          }
+                        } else {
+                          comment += '**Execution Status:** ❌ Failed\n\n';
+                          if (file.error_type) {
+                            comment += `**Exception Type:** \`${file.error_type}\`\n\n`;
+                          }
+                          if (file.error) {
+                            comment += '**Error Message:**\n```\n' + file.error + '\n```\n\n';
+                          }
+                          if (file.error_trace) {
+                            comment += '<details>\n<summary>📋 Full Stack Trace</summary>\n\n```\n';
+                            comment += file.error_trace;
+                            comment += '\n```\n</details>\n\n';
+                          }
+                        }
+                        
+                        if (hasErrors) {
+                          comment += '**❌ All Errors:**\n';
+                          for (const error of file.errors) {
+                            comment += `- ${error}\n`;
+                          }
+                          comment += '\n';
+                        }
+                        
+                        if (hasWarnings) {
+                          comment += '**⚠️ All Warnings:**\n';
+                          for (const warning of file.warnings) {
+                            comment += `- ${warning}\n`;
+                          }
+                          comment += '\n';
+                        }
+                        
+                        comment += '---\n\n';
+                      }
+                      github.rest.issues.createComment({
+                        issue_number: context.issue.number,
+                        owner: context.repo.owner,
+                        repo: context.repo.repo,
+                        body: comment
+                      });
